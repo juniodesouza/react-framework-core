@@ -1,0 +1,150 @@
+import { z } from 'zod'
+import { StringConfig } from '../types'
+
+export const stringValidator = (config: StringConfig) => {
+   const schema = z
+      .string()
+      .nullable()
+      .transform((val, ctx) => {
+         if (val === null) {
+            if (config.require) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'Este campo é obrigatório',
+               })
+               return z.NEVER
+            } else {
+               return null
+            }
+         }
+
+         if (config.inputType == 'email') {
+            if (
+               !/^[a-zA-Z\u0400-\u04FF0-9._%+-]+@[a-zA-Z\u0400-\u04FF0-9.-]+\.[a-zA-Z]{2,}$/.test(
+                  val
+               )
+            ) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'E-mail inválido',
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'cnpj') {
+            if (!/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(val)) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'CNPJ inválido',
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'cpf') {
+            if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(val)) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'CPF inválido',
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'document') {
+            if (
+               !/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(val) &&
+               !/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(val)
+            ) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'Documento inválido',
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'phone') {
+            if (!/^\(\d{2}\) \d{4,5}-\d{4}$/.test(val)) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'Telefone inválido',
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'cep') {
+            if (!/^\d{5}-\d{3}$/.test(val)) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'CEP inválido',
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'custom') {
+            const pattern = config.mask
+               .split('')
+               .map((char) => {
+                  if (char === '9') return '[0-9]'
+                  if (char === 'a') return '[a-zA-Z]'
+                  if (char === '*') return '[0-9a-zA-Z]'
+                  return `\\${char}`
+               })
+               .join('')
+
+            if (!new RegExp(`^${pattern}$`).test(val)) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'Campo inválido',
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'multilanguage' && config.require) {
+            let translations: Record<string, string | null> = {}
+
+            try {
+               translations = JSON.parse(val ?? '{}')
+            } catch (error) {
+               translations = {}
+            }
+
+            if (Object.keys(translations).length === 0) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'Este campo é obrigatório',
+               })
+               return z.NEVER
+            }
+
+            if (!translations['pt']) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: `O idioma português é obrigatório`,
+               })
+               return z.NEVER
+            }
+         }
+
+         if (config.inputType == 'url') {
+            const urlPattern =
+               /^(https?:\/\/)?(www\.)?[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/i
+            if (!urlPattern.test(val)) {
+               ctx.addIssue({
+                  code: z.ZodIssueCode.custom,
+                  message: 'URL inválida',
+               })
+               return z.NEVER
+            }
+         }
+
+         return val
+      })
+
+   return schema
+}
