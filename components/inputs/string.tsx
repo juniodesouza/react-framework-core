@@ -1,9 +1,16 @@
 import { FormControl } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { ControllerRenderProps } from 'react-hook-form'
+import { useState } from 'react'
 import { FieldString } from '../../types'
 import { useCrudForm } from '../crud/crud-form.context'
 import { mask } from 'remask'
+import {
+   AddressDialog,
+   addressFromStorage,
+   addressToStorage,
+   formatAddressToDisplay,
+} from '../address-dialog'
 
 interface InputStringProps {
    field: FieldString
@@ -95,6 +102,11 @@ const InputString = ({ field, props, name }: InputStringProps) => {
    }
 
    const getDisplayValue = () => {
+      if (config.inputType === 'address') {
+         const parsed = addressFromStorage(value)
+         return parsed ? formatAddressToDisplay(parsed) : ''
+      }
+
       if (config.inputType != 'multilanguage') {
          return value ?? ''
       }
@@ -105,6 +117,37 @@ const InputString = ({ field, props, name }: InputStringProps) => {
       } catch (e) {
          return ''
       }
+   }
+
+   const [addressDialogOpen, setAddressDialogOpen] = useState(false)
+
+   if (config.inputType === 'address') {
+      return (
+         <>
+            <FormControl>
+               <Input
+                  type="text"
+                  readOnly
+                  placeholder={config.placeholder}
+                  disabled={config.disabled}
+                  value={getDisplayValue()}
+                  onClick={() => !config.disabled && setAddressDialogOpen(true)}
+                  className="cursor-pointer"
+                  data-testid={`form-input-${name}`}
+               />
+            </FormControl>
+            <AddressDialog
+               open={addressDialogOpen}
+               onOpenChange={setAddressDialogOpen}
+               initialData={addressFromStorage(value)}
+               onSave={(data) => {
+                  onChange(addressToStorage(data))
+                  setAddressDialogOpen(false)
+               }}
+               disabled={config.disabled}
+            />
+         </>
+      )
    }
 
    if (isFieldMasked) {

@@ -4,7 +4,7 @@ import { AutocompleteConfig } from '../types'
 export const autocompleteValidator = (config: AutocompleteConfig) => {
    const schema = z
       .object({
-         id: z.number(),
+         id: z.union([z.number(), z.string()]),
          label: z.string(),
       })
       .nullable()

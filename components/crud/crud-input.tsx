@@ -4,6 +4,7 @@ import { Field } from '../../types'
 import {
    InputAutoComplete,
    InputBoolean,
+   InputCheckbox,
    InputColor,
    InputCurrency,
    InputDate,
@@ -11,6 +12,7 @@ import {
    InputFloat,
    InputNumber,
    InputPassword,
+   InputRadio,
    InputSelect,
    InputString,
    InputTextarea,
@@ -47,11 +49,18 @@ const CrudInput = ({ field, props, route, name }: CrudInputProps) => {
                props={props}
                route={route}
                name={name}
+               path={field.config.path}
             />
          )
 
       case 'select':
          return <InputSelect field={field} props={props} name={name} />
+
+      case 'radio':
+         return <InputRadio field={field} props={props} name={name} />
+
+      case 'checkbox':
+         return <InputCheckbox field={field} props={props} name={name} />
 
       case 'boolean':
          return <InputBoolean field={field} props={props} name={name} />
@@ -83,7 +92,13 @@ const CrudInput = ({ field, props, route, name }: CrudInputProps) => {
 
       case 'file':
          return (
-            <InputFile field={field} props={props} route={route} name={name} />
+            <InputFile
+               field={field}
+               props={props}
+               route={route}
+               name={name}
+               container={field.config.container}
+            />
          )
 
       case 'color':

@@ -7,6 +7,7 @@ import {
    FormMessage,
 } from '@/components/ui/form'
 import { CrudInput } from './crud-input'
+import { CrudFieldCharCount } from '../crud-field-char-count'
 import { Button } from '@/components/ui/button'
 import { LoaderCircle } from 'lucide-react'
 import { Fields } from '../../types'
@@ -108,47 +109,45 @@ const CrudForm = ({
                               key={idx}
                               control={form.control}
                               name={key}
-                              render={({ field }) => (
-                                 <FormItem
-                                    className={`col-span-12 space-y-0 sm:col-span-${fields[key]?.config.size || '4'}`}
-                                    data-testid={`form-field-${key}`}
-                                 >
-                                    <FormLabel
-                                       className="mb-2 flex items-center justify-between"
-                                       data-testid={`form-label-${key}`}
+                              render={({ field }) => {
+                                 return (
+                                    <FormItem
+                                       className={`col-span-12 space-y-0 sm:col-span-${fields[key]?.config.size || '4'}`}
+                                       data-testid={`form-field-${key}`}
                                     >
-                                       <span>
-                                          {fields[key].label}
-                                          <span className="text-xs text-destructive">
-                                             {fields[key].config.require
-                                                ? '*'
-                                                : ''}
-                                          </span>
-                                       </span>
-                                       {(fields[key].type === 'string' ||
-                                          fields[key].type === 'textarea') &&
-                                          fields[key].config.charCount && (
-                                             <span className="text-[0.8rem] text-muted-foreground">
-                                                {fields[key].config.maxLength
-                                                   ? `${fields[key].config.maxLength - (field.value?.length || 0)} caracteres restantes`
-                                                   : `${field.value?.length || 0} caracteres`}
+                                       <FormLabel
+                                          className="mb-2 flex items-center justify-between"
+                                          data-testid={`form-label-${key}`}
+                                       >
+                                          <span>
+                                             {fields[key].label}
+                                             <span className="text-xs text-destructive">
+                                                {fields[key].config.require
+                                                   ? '*'
+                                                   : ''}
                                              </span>
-                                          )}
-                                    </FormLabel>
-                                    <CrudInput
-                                       field={fields[key]}
-                                       props={field}
-                                       route={route}
-                                       name={key}
-                                    />
-                                    {fields[key].config.description && (
-                                       <FormDescription className="pt-1">
-                                          {fields[key].config.description}
-                                       </FormDescription>
-                                    )}
-                                    <FormMessage />
-                                 </FormItem>
-                              )}
+                                          </span>
+                                          <CrudFieldCharCount
+                                             value={field.value}
+                                             config={fields[key].config}
+                                             language={language}
+                                          />
+                                       </FormLabel>
+                                       <CrudInput
+                                          field={fields[key]}
+                                          props={field}
+                                          route={route}
+                                          name={key}
+                                       />
+                                       {fields[key].config.description && (
+                                          <FormDescription className="pt-1">
+                                             {fields[key].config.description}
+                                          </FormDescription>
+                                       )}
+                                       <FormMessage />
+                                    </FormItem>
+                                 )
+                              }}
                            />
                         )
                      )
@@ -171,7 +170,10 @@ const CrudForm = ({
                               type="submit"
                               className="w-40"
                               disabled={isSending || isDisabled}
-                              onClick={() => form.handleSubmit(onSubmit)()}
+                              onClick={(event) => {
+                                 event.preventDefault()
+                                 form.handleSubmit(onSubmit)()
+                              }}
                            >
                               {isSending && (
                                  <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />

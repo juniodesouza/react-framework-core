@@ -15,6 +15,8 @@ export type FieldTypes =
    | 'time'
    | 'file'
    | 'color'
+   | 'radio'
+   | 'checkbox'
 
 export type ReferencesTypes = {
    number: number
@@ -36,6 +38,8 @@ export type ReferencesTypes = {
    time: string
    file: string
    color: string
+   radio: string
+   checkbox: string[]
 }
 
 export interface FieldConfig {
@@ -141,6 +145,7 @@ interface StringConfigBase extends FieldConfig {
       | 'cep'
       | 'multilanguage'
       | 'url'
+      | 'address'
 
    /**
     * Suffix text for the input.
@@ -252,6 +257,11 @@ export interface AutocompleteConfig extends FieldConfig {
    placeholder?: string
 
    /**
+    * Path to the autocomplete.
+    */
+   path?: string
+
+   /**
     * Extra fields to be shown in the autocomplete.
     * @example ['document', 'email']
     */
@@ -326,6 +336,48 @@ export interface SelectConfigWithGroups extends FieldConfig {
 
 // Union type que garante que um ou outro seja obrigatório
 export type SelectConfig = SelectConfigWithItems | SelectConfigWithGroups
+
+export interface RadioConfig extends FieldConfig {
+   /**
+    * Defines whether the field is required.
+    */
+   require: boolean
+
+   /**
+    * Placeholder text for the input.
+    */
+   placeholder?: string
+
+   /**
+    * Items to be displayed in the radio group.
+    * @example [{ value: '1', label: 'Option 1' }, { value: '2', label: 'Option 2' }]
+    */
+   itens: [
+      { value: string; label: string },
+      ...{ value: string; label: string }[],
+   ]
+}
+
+export interface CheckboxConfig extends FieldConfig {
+   /**
+    * Defines whether the field is required (at least one item selected).
+    */
+   require: boolean
+
+   /**
+    * Placeholder text for the input.
+    */
+   placeholder?: string
+
+   /**
+    * Items to be displayed as checkboxes (multiple selection).
+    * @example [{ value: '1', label: 'Option 1' }, { value: '2', label: 'Option 2' }]
+    */
+   itens: [
+      { value: string; label: string },
+      ...{ value: string; label: string }[],
+   ]
+}
 
 export interface BooleanConfig extends FieldConfig {
    /**
@@ -490,6 +542,11 @@ export interface FileConfig extends FieldConfig {
    placeholder?: string
 
    /**
+    * Container to upload the file.
+    */
+   container?: string
+
+   /**
     * Array of accepted file types.
     * @example { 'image/*': ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico'] }
     * @example { 'application/pdf': ['.pdf'] }
@@ -538,6 +595,8 @@ export type ConfigTypes =
    | TimeConfig
    | FileConfig
    | ColorConfig
+   | RadioConfig
+   | CheckboxConfig
 
 interface BaseField {
    /**
@@ -628,6 +687,16 @@ export interface FieldColor extends BaseField {
    config: ColorConfig
 }
 
+export interface FieldRadio extends BaseField {
+   type: 'radio'
+   config: RadioConfig
+}
+
+export interface FieldCheckbox extends BaseField {
+   type: 'checkbox'
+   config: CheckboxConfig
+}
+
 /**
  * Field types of the model.
  */
@@ -646,6 +715,8 @@ export type Field =
    | FieldTime
    | FieldFile
    | FieldColor
+   | FieldRadio
+   | FieldCheckbox
 
 /**
  * Fields of the model.
@@ -686,7 +757,11 @@ export type FieldTypeMap<T extends Field> = T extends FieldString
                            ? string
                            : T extends FieldColor
                              ? string
-                             : never
+                             : T extends FieldRadio
+                               ? string
+                               : T extends FieldCheckbox
+                                 ? string[]
+                                 : never
 
 /**
  * Maps model fields to their exact types

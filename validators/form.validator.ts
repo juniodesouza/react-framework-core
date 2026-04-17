@@ -1,6 +1,7 @@
 import {
    AutocompleteConfig,
    BooleanConfig,
+   CheckboxConfig,
    ColorConfig,
    CurrencyConfig,
    DateConfig,
@@ -9,6 +10,7 @@ import {
    FloatConfig,
    NumberConfig,
    PasswordConfig,
+   RadioConfig,
    SelectConfig,
    StringConfig,
    TextareaConfig,
@@ -19,6 +21,8 @@ import {
    numberValidator,
    stringValidator,
    booleanValidator,
+   checkboxValidator,
+   radioValidator,
    selectValidator,
    dateValidator,
    timeValidator,
@@ -64,6 +68,16 @@ export const formValidator = (fields: Fields) => {
 
          case 'select': {
             zobject[key] = selectValidator(config as SelectConfig)
+            break
+         }
+
+         case 'radio': {
+            zobject[key] = radioValidator(config as RadioConfig)
+            break
+         }
+
+         case 'checkbox': {
+            zobject[key] = checkboxValidator(config as CheckboxConfig)
             break
          }
 

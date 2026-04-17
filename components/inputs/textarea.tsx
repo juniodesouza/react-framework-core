@@ -18,8 +18,23 @@ const InputTextarea = ({ field, props, name }: InputTextareaProps) => {
 
    const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
       const newValue = e.target.value
+      const getParsedNewValue = () => {
+         if (config.inputType === 'multilanguage') {
+            try {
+               if (!newValue || newValue?.trim() === '') {
+                  return null
+               }
+               return JSON.parse(newValue)[language] ?? null
+            } catch {
+               return newValue
+            }
+         } else {
+            return newValue
+         }
+      }
+      const parsedNewValue = getParsedNewValue()
 
-      if (config.maxLength && newValue.length > config.maxLength) {
+      if (config.maxLength && parsedNewValue?.length > config.maxLength) {
          return
       }
 

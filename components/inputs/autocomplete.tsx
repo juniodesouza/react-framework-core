@@ -24,6 +24,7 @@ interface InputAutoCompleteProps {
    >
    route: string
    name: string
+   path?: string
 }
 
 type Option = {
@@ -37,6 +38,7 @@ const InputAutoComplete = ({
    props,
    route,
    name,
+   path,
 }: InputAutoCompleteProps) => {
    const config = field.config
    const { onChange, value } = props
@@ -74,7 +76,7 @@ const InputAutoComplete = ({
          setInputMessage('')
 
          const response = await api.get<Option[]>(
-            `${route}/autocomplete/${props.name}`,
+            `${route}/autocomplete/${path ?? props.name}`,
             {
                params,
             }

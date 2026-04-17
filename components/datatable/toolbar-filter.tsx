@@ -74,6 +74,12 @@ const DataTableToolbarFilter = () => {
       }
    }, [fields, tableFilters])
 
+   const fieldsToShow = useMemo(() => {
+      return Object.entries(filterFields).filter(([, field]) => {
+         return field.config.show
+      })
+   }, [filterFields])
+
    const onApplyFilters = () => {
       formInstanceRef.current?.handleSubmit(onSubmit)()
    }
@@ -88,6 +94,10 @@ const DataTableToolbarFilter = () => {
       const filters = formInstanceRef.current?.getValues()
       setTableFilters(filters || {})
       setOpenFilter(false)
+   }
+
+   if (fieldsToShow.length === 0) {
+      return null
    }
 
    return (

@@ -12,7 +12,61 @@ import Environment from '@/config/env'
 import Toolbar from 'quill/modules/toolbar'
 import { handleApiError } from '../../helpers/api-error-handler'
 import { useToast } from '@/hooks/use-toast'
+import BaseImage from 'quill/formats/image'
+import BaseVideo from 'quill/formats/video'
 
+class ImageWithStyle extends BaseImage {
+   static override formats(domNode: Element): Record<string, string | null> {
+      const formats = super.formats(domNode)
+      if (
+         domNode instanceof HTMLImageElement &&
+         domNode.hasAttribute('style')
+      ) {
+         return { ...formats, style: domNode.getAttribute('style') }
+      }
+      return formats
+   }
+
+   override format(name: string, value: string) {
+      if (name === 'style') {
+         if (value) {
+            this.domNode.setAttribute('style', value)
+         } else {
+            this.domNode.removeAttribute('style')
+         }
+         return
+      }
+      super.format(name, value)
+   }
+}
+
+class VideoWithStyle extends BaseVideo {
+   static override formats(domNode: Element): Record<string, string | null> {
+      const formats = super.formats(domNode)
+      if (
+         domNode instanceof HTMLIFrameElement &&
+         domNode.hasAttribute('style')
+      ) {
+         return { ...formats, style: domNode.getAttribute('style') }
+      }
+      return formats
+   }
+
+   override format(name: string, value: string) {
+      if (name === 'style') {
+         if (value) {
+            this.domNode.setAttribute('style', value)
+         } else {
+            this.domNode.removeAttribute('style')
+         }
+         return
+      }
+      super.format(name, value)
+   }
+}
+
+Quill.register(ImageWithStyle, true)
+Quill.register(VideoWithStyle, true)
 Quill.register('modules/resize', QuillResizeImage)
 
 interface InputTextEditorProps {

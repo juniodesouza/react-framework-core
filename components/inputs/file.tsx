@@ -17,13 +17,20 @@ interface InputFileProps {
    props: ControllerRenderProps<{ [x: string]: string | null }, string>
    route: string
    name: string
+   container?: string
 }
 
-const InputFile = ({ field, props, route, name }: InputFileProps) => {
+const InputFile = ({
+   field,
+   props,
+   route,
+   name,
+   container,
+}: InputFileProps) => {
    const config = field.config
    const { value, onChange } = props
 
-   const { uploadFile, isUploading } = useUploadFile(route)
+   const { uploadFile, isUploading } = useUploadFile(container ?? route)
    const { toast } = useToast()
    const { language } = useCrudForm()
 
@@ -150,7 +157,7 @@ const InputFile = ({ field, props, route, name }: InputFileProps) => {
                <div className="flex h-40 w-full items-center justify-center rounded-t-md border-l border-r border-t border-gray-200 p-1">
                   <img
                      className="max-h-full max-w-full rounded-sm"
-                     src={`${Environment.VITE_STORAGE_URL}/${route}/${plainValue}`}
+                     src={`${Environment.VITE_STORAGE_URL}/${container ?? route}/${plainValue}`}
                   />
                </div>
             )}

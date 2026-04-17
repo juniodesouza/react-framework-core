@@ -33,7 +33,10 @@ export const stringValidator = (config: StringConfig) => {
          }
 
          if (config.inputType == 'cnpj') {
-            if (!/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(val)) {
+            if (
+               !/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(val) ||
+               !isValidCnpj(val)
+            ) {
                ctx.addIssue({
                   code: z.ZodIssueCode.custom,
                   message: 'CNPJ inválido',
@@ -43,7 +46,7 @@ export const stringValidator = (config: StringConfig) => {
          }
 
          if (config.inputType == 'cpf') {
-            if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(val)) {
+            if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(val) || !isValidCpf(val)) {
                ctx.addIssue({
                   code: z.ZodIssueCode.custom,
                   message: 'CPF inválido',
@@ -147,4 +150,55 @@ export const stringValidator = (config: StringConfig) => {
       })
 
    return schema
+}
+
+function isValidCpf(cpf: string): boolean {
+   if (!cpf) return false
+
+   cpf = cpf.replace(/\D/g, '')
+
+   if (cpf.length !== 11) return false
+   if (/^(\d)\1+$/.test(cpf)) return false
+
+   const calcDigit = (base: string, factor: number) => {
+      let total = 0
+
+      for (let i = 0; i < base.length; i++) {
+         total += Number(base[i]) * factor--
+      }
+
+      const rest = (total * 10) % 11
+      return rest === 10 ? 0 : rest
+   }
+
+   const digit1 = calcDigit(cpf.slice(0, 9), 10)
+   const digit2 = calcDigit(cpf.slice(0, 9) + digit1, 11)
+
+   return cpf === cpf.slice(0, 9) + digit1 + digit2
+}
+
+export function isValidCnpj(cnpj: string): boolean {
+   if (!cnpj) return false
+
+   cnpj = cnpj.replace(/\D/g, '')
+
+   if (cnpj.length !== 14) return false
+   if (/^(\d)\1+$/.test(cnpj)) return false
+
+   const calcDigit = (base: string, weights: number[]) => {
+      const sum = base
+         .split('')
+         .reduce((acc, num, i) => acc + Number(num) * weights[i], 0)
+
+      const rest = sum % 11
+      return rest < 2 ? 0 : 11 - rest
+   }
+
+   const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+   const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+
+   const digit1 = calcDigit(cnpj.slice(0, 12), weights1)
+   const digit2 = calcDigit(cnpj.slice(0, 12) + digit1, weights2)
+
+   return cnpj === cnpj.slice(0, 12) + digit1 + digit2
 }

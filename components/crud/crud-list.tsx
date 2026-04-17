@@ -3,6 +3,7 @@ import {
    ReactElement,
    ReactNode,
    useContext,
+   useLayoutEffect,
    useRef,
    useState,
 } from 'react'
@@ -15,7 +16,7 @@ import DataTable, {
    Filters,
    OnRefreshTable,
 } from '../datatable/data-table'
-import { Eye, LoaderCircleIcon, Pencil, Trash2 } from 'lucide-react'
+import { LoaderCircleIcon, Pencil, Trash2 } from 'lucide-react'
 import {
    AlertDialog,
    AlertDialogCancel,
@@ -71,6 +72,7 @@ type CrudListContextType<T extends ModelConfig = ModelConfig> =
            callback: (data: Record<F, U>) => Record<string, unknown>
         ) => void
         setDeleteDialogContent: (content: DeleteDialogContent) => void
+        onAfterDelete: (callback: (deletedId: string) => void) => void
      }
    | undefined
 
@@ -96,6 +98,7 @@ const CrudList = <T extends ModelConfig>({
 
    const onRefreshTableRef = useRef<OnRefreshTable>()
    const onRefetchTableRef = useRef<() => void>()
+   const onAfterDeleteRef = useRef<(deletedId: string) => void>()
    const dataTableRef = useRef<{
       refresh: () => void
       setOpenFilter: (open: boolean) => void
@@ -175,6 +178,10 @@ const CrudList = <T extends ModelConfig>({
       setDeleteDialogContentState((prev) => ({ ...prev, ...content }))
    }
 
+   function onAfterDelete(callback: (deletedId: string) => void) {
+      onAfterDeleteRef.current = callback
+   }
+
    const handleRefreshTable: OnRefreshTable = (table) => {
       onRefresh({
          search: table.search,
@@ -205,6 +212,8 @@ const CrudList = <T extends ModelConfig>({
 
          refreshTable()
 
+         onAfterDeleteRef.current?.(id)
+
          toast({
             description: 'Registro excluído com sucesso',
             variant: 'success',
@@ -218,39 +227,41 @@ const CrudList = <T extends ModelConfig>({
       }
    }
 
-   if (model.settings.edit && hasPermission(model.route, 'edit')) {
-      rowActions.edit = {
-         icon: <Pencil />,
-         label: 'Editar',
-         onClick: (id: string) => {
-            onEdit(id)
-         },
+   useLayoutEffect(() => {
+      if (model.settings.delete && hasPermission(model.route, 'delete')) {
+         setTableRowAction('delete', {
+            icon: <Trash2 className="text-destructive" />,
+            label: 'Excluir',
+            onClick: (id: string) => {
+               setOpenAlert(true)
+               setId(id)
+            },
+         })
       }
-   }
 
-   if (model.settings.delete && hasPermission(model.route, 'delete')) {
-      rowActions.delete = {
-         icon: <Trash2 className="text-destructive" />,
-         label: 'Excluir',
-         onClick: (id: string) => {
-            setOpenAlert(true)
-            setId(id)
-         },
+      if (model.settings.edit && hasPermission(model.route, 'edit')) {
+         setTableRowAction('edit', {
+            icon: <Pencil />,
+            label: 'Editar',
+            onClick: (id: string) => {
+               onEdit(id)
+            },
+         })
       }
-   }
 
-   if (
-      hasPermission(model.route, 'view') &&
-      !hasPermission(model.route, 'edit')
-   ) {
-      rowActions.view = {
-         icon: <Eye />,
-         label: 'Visualizar',
-         onClick: (id: string) => {
-            onEdit(id)
-         },
-      }
-   }
+      // if (
+      //    hasPermission(model.route, 'view') &&
+      //    !hasPermission(model.route, 'edit')
+      // ) {
+      //    setTableRowAction('view', {
+      //       icon: <Eye />,
+      //       label: 'Visualizar',
+      //       onClick: (id: string) => {
+      //          onEdit(id)
+      //       },
+      //    })
+      // }
+   }, [])
 
    const contextValue: CrudListContextType = {
       onRefreshTable,
@@ -271,6 +282,7 @@ const CrudList = <T extends ModelConfig>({
       },
       setFilterAutoCompleteDependency,
       setDeleteDialogContent,
+      onAfterDelete,
    }
 
    return (
