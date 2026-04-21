@@ -9,4 +9,4 @@ export * from './components/crud/crud-edit.page'
 export * from './components/crud/crud-list.tab'
 export * from './components/crud/crud-edit.tab'
 export { CrudProvider } from './context/crud-context'
-export type CrudController = () => null
+export type CrudController = () => React.ReactNode
