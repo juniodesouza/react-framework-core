@@ -16,7 +16,7 @@ const InputBoolean = ({ field, props, name }: InputBooleanProps) => {
    const { formItemId } = useFormField()
 
    return (
-      <div className="flex items-center gap-1 pt-2">
+      <div className="flex items-center gap-1">
          <FormControl>
             <Switch
                {...props}
