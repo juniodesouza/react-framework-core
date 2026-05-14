@@ -559,13 +559,19 @@ export interface FileConfig extends FieldConfig {
     * Defines whether the field is cropped.
     */
    crop?: {
-      aspect?: 'square' | 'landscape' | 'portrait' | 'circular'
+      aspect?: 'square' | 'landscape' | 'portrait' | 'circular' | number
    }
 
    /**
     * Defines if a file will return with multilanguage options
     */
    multilanguage?: boolean
+
+   /**
+    * Maximum allowed file size in bytes. When exceeded, an error toast is shown.
+    * @example 10 * 1024 * 1024 // 10MB
+    */
+   maxSize?: number
 }
 
 export interface ColorConfig extends FieldConfig {

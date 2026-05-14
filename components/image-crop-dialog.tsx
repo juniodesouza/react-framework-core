@@ -19,7 +19,7 @@ interface ImageCropDialogProps {
    file: File | null
    onCrop: (file: File) => void
    setOpen: (open: boolean) => void
-   aspect?: 'square' | 'landscape' | 'portrait' | 'circular'
+   aspect?: 'square' | 'landscape' | 'portrait' | 'circular' | number
    locked?: boolean
 }
 
@@ -39,6 +39,7 @@ export const ImageCropDialog = ({
    }
 
    const getAspect = () => {
+      if (typeof aspect === 'number') return aspect
       if (aspect === 'square') return 1
       if (aspect === 'landscape') return 16 / 9
       if (aspect === 'portrait') return 9 / 16

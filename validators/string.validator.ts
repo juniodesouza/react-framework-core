@@ -152,7 +152,7 @@ export const stringValidator = (config: StringConfig) => {
    return schema
 }
 
-function isValidCpf(cpf: string): boolean {
+export function isValidCpf(cpf: string): boolean {
    if (!cpf) return false
 
    cpf = cpf.replace(/\D/g, '')

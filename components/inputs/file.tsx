@@ -1,7 +1,7 @@
 import { FormControl } from '@/components/ui/form'
 import { ControllerRenderProps } from 'react-hook-form'
 import { FieldFile } from '../../types'
-import { useDropzone } from 'react-dropzone'
+import { FileRejection, useDropzone } from 'react-dropzone'
 import { Loader2, Trash2Icon, Upload } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useUploadFile } from '../../hooks/use-upload-file'
@@ -37,21 +37,7 @@ const InputFile = ({
    const [isCropping, setIsCropping] = useState(false)
    const [croppedFile, setCroppedFile] = useState<File | null>(null)
 
-   const onDrop = async (acceptedFiles: File[]) => {
-      if (acceptedFiles.length === 0) {
-         toast({
-            title: 'Erro ao fazer upload do arquivo.',
-            description: 'Por favor, selecione um arquivo válido.',
-            variant: 'danger',
-         })
-         return
-      }
-      if (config.crop) {
-         setIsCropping(true)
-         setCroppedFile(acceptedFiles[0])
-         return
-      }
-      const response = await uploadFile(acceptedFiles[0])
+   const persistUpload = (response: string | null) => {
       if (!config.multilanguage) {
          onChange(response)
          return
@@ -77,10 +63,28 @@ const InputFile = ({
       onChange(JSON.stringify(newTranslations))
    }
 
+   const onDrop = async (acceptedFiles: File[]) => {
+      if (acceptedFiles.length === 0) {
+         toast({
+            title: 'Erro ao fazer upload do arquivo.',
+            description: 'Por favor, selecione um arquivo válido.',
+            variant: 'danger',
+         })
+         return
+      }
+      if (config.crop) {
+         setIsCropping(true)
+         setCroppedFile(acceptedFiles[0])
+         return
+      }
+      const response = await uploadFile(acceptedFiles[0])
+      persistUpload(response)
+   }
+
    const onCrop = async (croppedImageFile: File) => {
       setIsCropping(false)
       const response = await uploadFile(croppedImageFile)
-      onChange(response)
+      persistUpload(response)
    }
 
    const handleRemove = () => {
@@ -122,13 +126,28 @@ const InputFile = ({
 
    const plainValue = getPlainValue()
 
+   const onDropRejected = (rejections: FileRejection[]) => {
+      const tooLarge = rejections.some((rejection) =>
+         rejection.errors.some((error) => error.code === 'file-too-large')
+      )
+      if (tooLarge && config.maxSize) {
+         toast({
+            title: 'Arquivo muito grande',
+            description: `O arquivo excede o tamanho máximo de ${Math.round(config.maxSize / 1024 / 1024)}MB.`,
+            variant: 'danger',
+         })
+      }
+   }
+
    const { getRootProps, getInputProps, isDragActive } = useDropzone({
       onDrop,
+      onDropRejected,
       multiple: false,
       disabled: config.disabled || isUploading || plainValue !== null,
       accept: {
          ...config.acceptedFiles,
       },
+      maxSize: config.maxSize,
    })
 
    const isPreviewImage =
