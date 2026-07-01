@@ -47,7 +47,9 @@ const InputCheckbox = ({ field, props, name }: InputCheckboxProps) => {
       })
 
    return (
-      <FormControl>
+      <FormControl
+         className={config.listStyle === 'vertical' ? 'flex flex-col pt-2' : ''}
+      >
          <div className="flex flex-wrap gap-4">{renderItems()}</div>
       </FormControl>
    )

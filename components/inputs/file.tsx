@@ -169,6 +169,7 @@ const InputFile = ({
             setOpen={setIsCropping}
             file={croppedFile}
             onCrop={onCrop}
+            maxImageSize={config.maxSize}
             {...config.crop}
          />
          <div {...getRootProps()}>

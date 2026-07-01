@@ -78,7 +78,9 @@ const InputString = ({ field, props, name }: InputStringProps) => {
       }
 
       if (config.inputType != 'multilanguage') {
-         return onChange(newValue.trim() === '' ? null : newValue)
+         const normalized =
+            config.inputType === 'email' ? newValue.toLowerCase() : newValue
+         return onChange(normalized.trim() === '' ? null : normalized)
       }
 
       let translations: Record<string, string | null> = {}

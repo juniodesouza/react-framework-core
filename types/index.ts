@@ -15,6 +15,7 @@ export type FieldTypes =
    | 'time'
    | 'file'
    | 'color'
+   | 'phone'
    | 'radio'
    | 'checkbox'
 
@@ -38,6 +39,7 @@ export type ReferencesTypes = {
    time: string
    file: string
    color: string
+   phone: string
    radio: string
    checkbox: string[]
 }
@@ -377,6 +379,8 @@ export interface CheckboxConfig extends FieldConfig {
       { value: string; label: string },
       ...{ value: string; label: string }[],
    ]
+
+   listStyle?: 'vertical' | 'horizontal'
 }
 
 export interface BooleanConfig extends FieldConfig {
@@ -586,6 +590,23 @@ export interface ColorConfig extends FieldConfig {
    placeholder?: string
 }
 
+export interface PhoneConfig extends FieldConfig {
+   /**
+    * Defines whether the field is required.
+    */
+   require: boolean
+
+   /**
+    * Placeholder text for the input.
+    */
+   placeholder?: string
+
+   /**
+    * Defines whether the field is searchable.
+    */
+   search?: boolean
+}
+
 export type ConfigTypes =
    | StringConfig
    | NumberConfig
@@ -601,6 +622,7 @@ export type ConfigTypes =
    | TimeConfig
    | FileConfig
    | ColorConfig
+   | PhoneConfig
    | RadioConfig
    | CheckboxConfig
 
@@ -693,6 +715,11 @@ export interface FieldColor extends BaseField {
    config: ColorConfig
 }
 
+export interface FieldPhone extends BaseField {
+   type: 'phone'
+   config: PhoneConfig
+}
+
 export interface FieldRadio extends BaseField {
    type: 'radio'
    config: RadioConfig
@@ -721,6 +748,7 @@ export type Field =
    | FieldTime
    | FieldFile
    | FieldColor
+   | FieldPhone
    | FieldRadio
    | FieldCheckbox
 
@@ -763,11 +791,13 @@ export type FieldTypeMap<T extends Field> = T extends FieldString
                            ? string
                            : T extends FieldColor
                              ? string
-                             : T extends FieldRadio
+                             : T extends FieldPhone
                                ? string
-                               : T extends FieldCheckbox
-                                 ? string[]
-                                 : never
+                               : T extends FieldRadio
+                                 ? string
+                                 : T extends FieldCheckbox
+                                   ? string[]
+                                   : never
 
 /**
  * Maps model fields to their exact types

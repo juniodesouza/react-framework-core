@@ -15,7 +15,7 @@ import { useForm, UseFormReturn } from 'react-hook-form'
 import { z } from 'zod'
 import { formValidator } from '../../validators'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import {
    CrudFormContext,
    AutoCompleteDependencyCallback,
@@ -38,6 +38,7 @@ interface CrudFormProps {
    showLanguageSelector?: boolean
    showButtonSubmit?: boolean
    validateForm?: boolean
+   formDividers?: Record<string, string>
    children?: React.ReactNode
 }
 
@@ -54,6 +55,7 @@ const CrudForm = ({
    showLanguageSelector = false,
    showButtonSubmit = true,
    validateForm = true,
+   formDividers,
    children,
 }: CrudFormProps) => {
    const formSchema = z.object(formValidator(fields))
@@ -101,55 +103,61 @@ const CrudForm = ({
                      />
                   </div>
                )}
-               <div className="grid grid-cols-12 gap-4">
+               <div className="grid grid-cols-12 gap-4 gap-y-6">
                   {Object.keys(fields).map(function (key, idx) {
                      return (
-                        fields[key].config.show && (
-                           <FormField
-                              key={idx}
-                              control={form.control}
-                              name={key}
-                              render={({ field }) => {
-                                 return (
-                                    <FormItem
-                                       className={`col-span-12 space-y-0 sm:col-span-${fields[key]?.config.size || '4'}`}
-                                       data-testid={`form-field-${key}`}
-                                    >
-                                       <FormLabel
-                                          className="mb-2 flex items-center justify-between"
-                                          data-testid={`form-label-${key}`}
+                        <React.Fragment key={idx}>
+                           {formDividers?.[key] && (
+                              <div className="col-span-12 -mb-2 mt-3 border-b border-solid pb-0.5 text-sm">
+                                 {formDividers[key]}
+                              </div>
+                           )}
+                           {fields[key].config.show && (
+                              <FormField
+                                 control={form.control}
+                                 name={key}
+                                 render={({ field }) => {
+                                    return (
+                                       <FormItem
+                                          className={`col-span-12 space-y-0 sm:col-span-${fields[key]?.config.size || '4'}`}
+                                          data-testid={`form-field-${key}`}
                                        >
-                                          <span>
-                                             {fields[key].label}
-                                             <span className="text-xs text-destructive">
-                                                {fields[key].config.require
-                                                   ? '*'
-                                                   : ''}
+                                          <FormLabel
+                                             className="mb-1 flex items-center justify-between"
+                                             data-testid={`form-label-${key}`}
+                                          >
+                                             <span>
+                                                {fields[key].label}
+                                                <span className="text-xs text-destructive">
+                                                   {fields[key].config.require
+                                                      ? '*'
+                                                      : ''}
+                                                </span>
                                              </span>
-                                          </span>
-                                          <CrudFieldCharCount
-                                             value={field.value}
-                                             config={fields[key].config}
-                                             language={language}
+                                             <CrudFieldCharCount
+                                                value={field.value}
+                                                config={fields[key].config}
+                                                language={language}
+                                             />
+                                          </FormLabel>
+                                          <CrudInput
+                                             field={fields[key]}
+                                             props={field}
+                                             route={route}
+                                             name={key}
                                           />
-                                       </FormLabel>
-                                       <CrudInput
-                                          field={fields[key]}
-                                          props={field}
-                                          route={route}
-                                          name={key}
-                                       />
-                                       {fields[key].config.description && (
-                                          <FormDescription className="pt-1">
-                                             {fields[key].config.description}
-                                          </FormDescription>
-                                       )}
-                                       <FormMessage />
-                                    </FormItem>
-                                 )
-                              }}
-                           />
-                        )
+                                          {fields[key].config.description && (
+                                             <FormDescription className="pt-1">
+                                                {fields[key].config.description}
+                                             </FormDescription>
+                                          )}
+                                          <FormMessage />
+                                       </FormItem>
+                                    )
+                                 }}
+                              />
+                           )}
+                        </React.Fragment>
                      )
                   })}
                   {children}

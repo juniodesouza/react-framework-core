@@ -21,6 +21,7 @@ interface ImageCropDialogProps {
    setOpen: (open: boolean) => void
    aspect?: 'square' | 'landscape' | 'portrait' | 'circular' | number
    locked?: boolean
+   maxImageSize?: number
 }
 
 export const ImageCropDialog = ({
@@ -30,12 +31,13 @@ export const ImageCropDialog = ({
    onCrop,
    aspect,
    locked,
+   maxImageSize,
 }: ImageCropDialogProps) => {
    if (!file) return null
 
    const onCropFile = async (croppedImage: string) => {
       const blobImage = await fetch(croppedImage).then((res) => res.blob())
-      onCrop(new File([blobImage], file.name, { type: file.type }))
+      onCrop(new File([blobImage], file.name, { type: blobImage.type }))
    }
 
    const getAspect = () => {
@@ -56,6 +58,7 @@ export const ImageCropDialog = ({
                aspect={getAspect()}
                circularCrop={aspect === 'circular'}
                locked={locked}
+               maxImageSize={maxImageSize}
                minHeight={32}
                minWidth={32}
                keepSelection

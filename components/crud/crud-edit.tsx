@@ -102,6 +102,10 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
         ) => void
         setShowButtonSubmit: (show: boolean) => void
         setShowButtonCancel: (show: boolean) => void
+        setFormDivider: <K extends keyof T['fields']>(
+           field: K,
+           label: string
+        ) => void
      }
    | undefined
 
@@ -184,6 +188,7 @@ const CrudEdit = <T extends ModelConfig>({
    }, [formFields])
 
    const [fields, setFields] = useState<Fields>(formFields)
+   const [formDividers, setFormDividers] = useState<Record<string, string>>({})
    const [showButtonSubmit, setShowButtonSubmit] = useState<boolean>(true)
    const [showButtonCancel, setShowButtonCancel] = useState<boolean>(true)
 
@@ -303,6 +308,19 @@ const CrudEdit = <T extends ModelConfig>({
       })
    }
 
+   function setFormDivider<K extends keyof T['fields']>(
+      field: K,
+      label: string
+   ) {
+      if (!(field in fields)) {
+         throw new Error(
+            `setFormDivider: Field ${field as string} not found in model`
+         )
+      }
+
+      setFormDividers((prev) => ({ ...prev, [field as string]: label }))
+   }
+
    function setFieldConfig<
       K extends keyof T['fields'],
       C extends FieldConfig = FieldConfig,
@@ -387,7 +405,7 @@ const CrudEdit = <T extends ModelConfig>({
       formInstance?.setValue('updatedAt', new Date(data.updatedAt))
 
       Object.keys(formFields).forEach((key: keyof Fields) => {
-         let value = data[key]
+         let value = data[key] === undefined ? null : data[key]
 
          if (value && formFields[key].type == 'date') {
             const [year, month, day] = value.split('T')[0].split('-')
@@ -542,6 +560,7 @@ const CrudEdit = <T extends ModelConfig>({
       setTabConfig,
       setShowButtonSubmit,
       setShowButtonCancel,
+      setFormDivider,
    }
 
    const hasMultilanguageField = useMemo(
@@ -568,6 +587,7 @@ const CrudEdit = <T extends ModelConfig>({
          autoCompleteDependencies={autoCompleteDependenciesRef.current}
          showLanguageSelector={hasMultilanguageField}
          showButtonSubmit={showButtonSubmit}
+         formDividers={formDividers}
       >
          {children}
       </CrudForm>

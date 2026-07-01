@@ -64,6 +64,7 @@ interface SortableListProps<T extends { order: number; id: number }> {
    onReorder: (items: T[]) => void
    renderItem: (item: T, index: number) => React.ReactNode
    className?: string
+   activationDistance?: number
 }
 
 export const SortableList = <T extends { order: number; id: number }>({
@@ -71,9 +72,15 @@ export const SortableList = <T extends { order: number; id: number }>({
    onReorder,
    renderItem,
    className,
+   activationDistance,
 }: SortableListProps<T>) => {
    const sensors = useSensors(
-      useSensor(PointerSensor),
+      useSensor(
+         PointerSensor,
+         activationDistance != null
+            ? { activationConstraint: { distance: activationDistance } }
+            : undefined
+      ),
       useSensor(KeyboardSensor, {
          coordinateGetter: sortableKeyboardCoordinates,
       })

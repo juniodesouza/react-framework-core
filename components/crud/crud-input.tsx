@@ -12,6 +12,7 @@ import {
    InputFloat,
    InputNumber,
    InputPassword,
+   InputPhone,
    InputRadio,
    InputSelect,
    InputString,
@@ -103,6 +104,9 @@ const CrudInput = ({ field, props, route, name }: CrudInputProps) => {
 
       case 'color':
          return <InputColor field={field} props={props} name={name} />
+
+      case 'phone':
+         return <InputPhone field={field} props={props} name={name} />
    }
 }
 

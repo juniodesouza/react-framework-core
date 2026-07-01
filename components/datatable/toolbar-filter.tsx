@@ -54,7 +54,11 @@ const DataTableToolbarFilter = () => {
             field.config.placeholder = undefined
          }
 
-         if (['textarea', 'texteditor', 'file', 'color'].includes(field.type)) {
+         if (
+            ['textarea', 'texteditor', 'file', 'color', 'phone'].includes(
+               field.type
+            )
+         ) {
             field.type = 'string'
          }
 

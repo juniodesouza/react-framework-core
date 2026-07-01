@@ -39,6 +39,7 @@ type DataTableContextType = {
    totalPages: number
    fields: Fields
    tableActions?: DataTableActions
+   tableActionsStyle?: 'inline' | 'collapse'
    rowActions?: DataTableRowActions
    fieldFormatters?: { [fieldName: string]: FieldFormatterCallback }
    filterAutoCompleteDependencies?: {
@@ -53,6 +54,7 @@ type DataTableContextType = {
    setTableFilters: (filters: Record<string, unknown>) => void
    openFilter: boolean
    setOpenFilter: (open: boolean) => void
+   // setTableActionsStyle: (style: 'inline' | 'collapse') => void
 }
 
 const DataTableContext = createContext<DataTableContextType>({
@@ -65,6 +67,7 @@ const DataTableContext = createContext<DataTableContextType>({
    totalPages: 0,
    fields: {},
    tableActions: {},
+   tableActionsStyle: 'inline',
    rowActions: {},
    fieldFormatters: {},
    filterAutoCompleteDependencies: {},
@@ -127,6 +130,7 @@ interface DataTableProps {
    route: string
    filters?: Filters
    tableActions?: DataTableActions
+   tableActionsStyle?: 'inline' | 'collapse'
    rowActions?: DataTableRowActions
    fieldFormatters?: { [fieldName: string]: FieldFormatterCallback }
    filterAutoCompleteDependencies?: {
@@ -143,6 +147,7 @@ const DataTable = forwardRef(
          route,
          filters = DEFAULT_FILTERS,
          tableActions,
+         tableActionsStyle,
          rowActions,
          fieldFormatters,
          filterAutoCompleteDependencies,
@@ -281,6 +286,7 @@ const DataTable = forwardRef(
          totalPages,
          fields,
          tableActions,
+         tableActionsStyle,
          rowActions,
          fieldFormatters,
          filterAutoCompleteDependencies,

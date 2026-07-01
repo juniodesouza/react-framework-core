@@ -3,6 +3,7 @@ import {
    BooleanConfig,
    CheckboxConfig,
    ColorConfig,
+   PhoneConfig,
    CurrencyConfig,
    DateConfig,
    Fields,
@@ -34,6 +35,7 @@ import {
    textareaValidator,
    texteditorValidator,
    colorValidator,
+   phoneValidator,
 } from '.'
 import { z, ZodTypeAny } from 'zod'
 
@@ -128,6 +130,11 @@ export const formValidator = (fields: Fields) => {
 
          case 'color': {
             zobject[key] = colorValidator(config as ColorConfig)
+            break
+         }
+
+         case 'phone': {
+            zobject[key] = phoneValidator(config as PhoneConfig)
             break
          }
       }

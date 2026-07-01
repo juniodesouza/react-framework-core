@@ -51,6 +51,7 @@ type CrudListContextType<T extends ModelConfig = ModelConfig> =
         setOpenFilter: (open: boolean) => void
         onRefetchTable: (callback: () => void) => void
         setTableAction: (name: string, action: DataTableAction) => void
+        setTableActionsStyle: (style: 'inline' | 'collapse') => void
         setTableRowAction: (name: string, action: DataTableRowAction<T>) => void
         setFieldFormatter: <
            K extends keyof T['fields'],
@@ -117,6 +118,9 @@ const CrudList = <T extends ModelConfig>({
       })
 
    const [tableActions, setTableActions] = useState<DataTableActions>({})
+   const [tableActionsStyle, setTableActionsStyle] = useState<
+      'inline' | 'collapse'
+   >('inline')
    const [rowActions, setRowActions] = useState<DataTableRowActions>({})
    const [isDeleting, setIsDeleting] = useState<boolean>(false)
 
@@ -269,6 +273,7 @@ const CrudList = <T extends ModelConfig>({
       setOpenFilter,
       onRefetchTable,
       setTableAction,
+      setTableActionsStyle,
       setTableRowAction,
       setFieldFormatter: (fieldName, callback) => {
          setFieldFormatter(
@@ -295,6 +300,7 @@ const CrudList = <T extends ModelConfig>({
             tableActions={
                Object.keys(tableActions).length > 0 ? tableActions : undefined
             }
+            tableActionsStyle={tableActionsStyle}
             rowActions={
                Object.keys(rowActions).length > 0 ? rowActions : undefined
             }
