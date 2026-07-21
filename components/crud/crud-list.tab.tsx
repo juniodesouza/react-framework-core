@@ -14,6 +14,7 @@ import { mediator } from '@/lib/fw/services/mediator.service'
 import { cn } from '@/lib/utils'
 import { Can } from '@/components/can'
 import { DEFAULT_FILTERS, Filters } from '../datatable/data-table'
+import { PlusIcon } from 'lucide-react'
 
 type CrudListTabContextType =
    | {
@@ -99,6 +100,7 @@ const CrudListTab = ({
    const createNewRegister = (
       <Can route={route} permission="create">
          <Button onClick={handleNewRegister} className="px-4">
+            <PlusIcon />
             Novo registro
          </Button>
       </Can>

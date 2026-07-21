@@ -7,16 +7,27 @@ import {
    TableRow,
 } from '@/components/ui/table'
 import { Field, ModelConfig, ModelData } from '../../types'
-import { DataTableContext, useDataTable } from './data-table'
+import {
+   DataTableContext,
+   DataTableRowActions,
+   useDataTable,
+} from './data-table'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useContext } from 'react'
 import { Button } from '@/components/ui/button'
+import {
+   DropdownMenu,
+   DropdownMenuContent,
+   DropdownMenuItem,
+   DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import {
    Tooltip,
    TooltipContent,
    TooltipProvider,
    TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { MoreVertical } from 'lucide-react'
 import { format } from 'date-fns'
 import { formatCurrency } from '@/lib/utils'
 
@@ -118,14 +129,101 @@ const formatDataTable = (
    return (value ?? '') as string
 }
 
+type RowActionsCellProps = {
+   rowData: { [key: string]: unknown }
+   rowActions: DataTableRowActions
+   style: 'inline' | 'collapse'
+}
+
+const RowActionsCell = ({
+   rowData,
+   rowActions,
+   style,
+}: RowActionsCellProps) => {
+   const id = rowData.id as string
+   const modelData = rowData as ModelData<ModelConfig>
+
+   const isDisabled = (key: string) =>
+      rowActions[key].disabled
+         ? rowActions[key].disabled!(id, modelData)
+         : false
+
+   const handleClick = (key: string) => {
+      rowActions[key].onClick(id, modelData)
+   }
+
+   const visibleActionKeys = Object.keys(rowActions).filter(
+      (key) => !isDisabled(key)
+   )
+
+   if (style === 'collapse') {
+      if (visibleActionKeys.length === 0) return null
+
+      return (
+         <div className="flex items-center justify-center">
+            <DropdownMenu>
+               <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                     <MoreVertical className="size-4" />
+                  </Button>
+               </DropdownMenuTrigger>
+               <DropdownMenuContent align="end" className="min-w-40">
+                  {visibleActionKeys.map((key) => (
+                     <DropdownMenuItem
+                        key={key}
+                        onClick={() => handleClick(key)}
+                        className="flex cursor-pointer items-center gap-2 p-2"
+                     >
+                        {rowActions[key].icon}
+                        {rowActions[key].label}
+                     </DropdownMenuItem>
+                  ))}
+               </DropdownMenuContent>
+            </DropdownMenu>
+         </div>
+      )
+   }
+
+   return (
+      <div className="flex items-center justify-center">
+         {Object.keys(rowActions).map((key, idx) => (
+            <TooltipProvider key={idx}>
+               <Tooltip>
+                  <TooltipTrigger asChild>
+                     <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-5 w-8"
+                        disabled={isDisabled(key)}
+                        onClick={() => handleClick(key)}
+                     >
+                        {rowActions[key].icon}
+                     </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                     <p>{rowActions[key].label}</p>
+                  </TooltipContent>
+               </Tooltip>
+            </TooltipProvider>
+         ))}
+      </div>
+   )
+}
+
 const DataTableContent = () => {
    const context = useContext(DataTableContext)
 
    if (context === null)
       throw new Error('`DataTableContent` must be used within `DataTable`')
 
-   const { isLoading, data, fields, rowActions, fieldFormatters } =
-      useDataTable()
+   const {
+      isLoading,
+      data,
+      fields,
+      rowActions,
+      rowActionsStyle,
+      fieldFormatters,
+   } = useDataTable()
 
    return (
       <div data-testid="datatable-content" className="my-3 rounded-md border">
@@ -135,12 +233,19 @@ const DataTableContent = () => {
                   {Object.keys(fields).map((key, idx) => {
                      if (fields[key].config.list) {
                         return (
-                           <TableHead key={idx}>{fields[key].label}</TableHead>
+                           <TableHead data-column={key} key={idx}>
+                              {fields[key].label}
+                           </TableHead>
                         )
                      }
                   })}
                   {rowActions && (
-                     <TableHead className="w-[8%] text-center">Ações</TableHead>
+                     <TableHead
+                        data-column="actions"
+                        className="w-[7%] text-center"
+                     >
+                        Ações
+                     </TableHead>
                   )}
                </TableRow>
             </TableHeader>
@@ -169,7 +274,7 @@ const DataTableContent = () => {
                           {Object.keys(fields).map((key, idx) => {
                              if (fields[key].config.list) {
                                 return (
-                                   <TableCell key={idx}>
+                                   <TableCell data-column={key} key={idx}>
                                       {formatDataTable(
                                          fields[key],
                                          data[index][key],
@@ -181,51 +286,12 @@ const DataTableContent = () => {
                              }
                           })}
                           {rowActions && (
-                             <TableCell>
-                                <div className="flex items-center justify-center">
-                                   {Object.keys(rowActions).map((key, idx) => {
-                                      return (
-                                         <TooltipProvider key={idx}>
-                                            <Tooltip>
-                                               <TooltipTrigger asChild>
-                                                  <Button
-                                                     variant="ghost"
-                                                     size="icon"
-                                                     className="h-5 w-8"
-                                                     disabled={
-                                                        rowActions[key].disabled
-                                                           ? rowActions[
-                                                                key
-                                                             ].disabled(
-                                                                data[index]
-                                                                   .id as string,
-                                                                data[
-                                                                   index
-                                                                ] as ModelData<ModelConfig>
-                                                             )
-                                                           : false
-                                                     }
-                                                     onClick={() => {
-                                                        rowActions[key].onClick(
-                                                           data[index]
-                                                              .id as string,
-                                                           data[
-                                                              index
-                                                           ] as ModelData<ModelConfig>
-                                                        )
-                                                     }}
-                                                  >
-                                                     {rowActions[key].icon}
-                                                  </Button>
-                                               </TooltipTrigger>
-                                               <TooltipContent>
-                                                  <p>{rowActions[key].label}</p>
-                                               </TooltipContent>
-                                            </Tooltip>
-                                         </TooltipProvider>
-                                      )
-                                   })}
-                                </div>
+                             <TableCell data-column="actions">
+                                <RowActionsCell
+                                   rowData={rowData}
+                                   rowActions={rowActions}
+                                   style={rowActionsStyle ?? 'collapse'}
+                                />
                              </TableCell>
                           )}
                        </TableRow>

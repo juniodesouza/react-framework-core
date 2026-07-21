@@ -41,6 +41,7 @@ type DataTableContextType = {
    tableActions?: DataTableActions
    tableActionsStyle?: 'inline' | 'collapse'
    rowActions?: DataTableRowActions
+   rowActionsStyle?: 'inline' | 'collapse'
    fieldFormatters?: { [fieldName: string]: FieldFormatterCallback }
    filterAutoCompleteDependencies?: {
       [key: string]: AutoCompleteDependencyCallback
@@ -69,6 +70,7 @@ const DataTableContext = createContext<DataTableContextType>({
    tableActions: {},
    tableActionsStyle: 'inline',
    rowActions: {},
+   rowActionsStyle: 'collapse',
    fieldFormatters: {},
    filterAutoCompleteDependencies: {},
    setSearch: () => {},
@@ -132,6 +134,7 @@ interface DataTableProps {
    tableActions?: DataTableActions
    tableActionsStyle?: 'inline' | 'collapse'
    rowActions?: DataTableRowActions
+   rowActionsStyle?: 'inline' | 'collapse'
    fieldFormatters?: { [fieldName: string]: FieldFormatterCallback }
    filterAutoCompleteDependencies?: {
       [key: string]: AutoCompleteDependencyCallback
@@ -149,6 +152,7 @@ const DataTable = forwardRef(
          tableActions,
          tableActionsStyle,
          rowActions,
+         rowActionsStyle,
          fieldFormatters,
          filterAutoCompleteDependencies,
          onRefreshTable,
@@ -288,6 +292,7 @@ const DataTable = forwardRef(
          tableActions,
          tableActionsStyle,
          rowActions,
+         rowActionsStyle,
          fieldFormatters,
          filterAutoCompleteDependencies,
          refresh,

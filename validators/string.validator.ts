@@ -34,7 +34,9 @@ export const stringValidator = (config: StringConfig) => {
 
          if (config.inputType == 'cnpj') {
             if (
-               !/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(val) ||
+               !/^[A-Za-z0-9]{2}\.[A-Za-z0-9]{3}\.[A-Za-z0-9]{3}\/[A-Za-z0-9]{4}-\d{2}$/.test(
+                  val
+               ) ||
                !isValidCnpj(val)
             ) {
                ctx.addIssue({
@@ -57,7 +59,9 @@ export const stringValidator = (config: StringConfig) => {
 
          if (config.inputType == 'document') {
             if (
-               !/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(val) &&
+               !/^[A-Za-z0-9]{2}\.[A-Za-z0-9]{3}\.[A-Za-z0-9]{3}\/[A-Za-z0-9]{4}-\d{2}$/.test(
+                  val
+               ) &&
                !/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(val)
             ) {
                ctx.addIssue({
@@ -180,15 +184,18 @@ export function isValidCpf(cpf: string): boolean {
 export function isValidCnpj(cnpj: string): boolean {
    if (!cnpj) return false
 
-   cnpj = cnpj.replace(/\D/g, '')
+   cnpj = cnpj.replace(/[^0-9A-Za-z]/g, '').toUpperCase()
 
-   if (cnpj.length !== 14) return false
-   if (/^(\d)\1+$/.test(cnpj)) return false
+   if (!/^[A-Z0-9]{12}\d{2}$/.test(cnpj)) return false
+   if (/^(.)\1{13}$/.test(cnpj)) return false
 
    const calcDigit = (base: string, weights: number[]) => {
       const sum = base
          .split('')
-         .reduce((acc, num, i) => acc + Number(num) * weights[i], 0)
+         .reduce(
+            (acc, char, i) => acc + (char.charCodeAt(0) - 48) * weights[i],
+            0
+         )
 
       const rest = sum % 11
       return rest < 2 ? 0 : 11 - rest
@@ -200,5 +207,5 @@ export function isValidCnpj(cnpj: string): boolean {
    const digit1 = calcDigit(cnpj.slice(0, 12), weights1)
    const digit2 = calcDigit(cnpj.slice(0, 12) + digit1, weights2)
 
-   return cnpj === cnpj.slice(0, 12) + digit1 + digit2
+   return cnpj === cnpj.slice(0, 12) + String(digit1) + String(digit2)
 }

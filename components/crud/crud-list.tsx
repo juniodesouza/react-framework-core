@@ -52,6 +52,7 @@ type CrudListContextType<T extends ModelConfig = ModelConfig> =
         onRefetchTable: (callback: () => void) => void
         setTableAction: (name: string, action: DataTableAction) => void
         setTableActionsStyle: (style: 'inline' | 'collapse') => void
+        setRowActionsStyle: (style: 'inline' | 'collapse') => void
         setTableRowAction: (name: string, action: DataTableRowAction<T>) => void
         setFieldFormatter: <
            K extends keyof T['fields'],
@@ -122,6 +123,9 @@ const CrudList = <T extends ModelConfig>({
       'inline' | 'collapse'
    >('inline')
    const [rowActions, setRowActions] = useState<DataTableRowActions>({})
+   const [rowActionsStyle, setRowActionsStyle] = useState<
+      'inline' | 'collapse'
+   >('collapse')
    const [isDeleting, setIsDeleting] = useState<boolean>(false)
 
    useMediator(`refresh-table:${model.route}`, () => {
@@ -274,6 +278,7 @@ const CrudList = <T extends ModelConfig>({
       onRefetchTable,
       setTableAction,
       setTableActionsStyle,
+      setRowActionsStyle,
       setTableRowAction,
       setFieldFormatter: (fieldName, callback) => {
          setFieldFormatter(
@@ -304,6 +309,7 @@ const CrudList = <T extends ModelConfig>({
             rowActions={
                Object.keys(rowActions).length > 0 ? rowActions : undefined
             }
+            rowActionsStyle={rowActionsStyle}
             onRefreshTable={handleRefreshTable}
             onRefetchTable={handleOnRefetchTable}
             fieldFormatters={formatters}

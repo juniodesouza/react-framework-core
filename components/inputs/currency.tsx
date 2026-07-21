@@ -20,7 +20,7 @@ const InputCurrency = ({ field, props, name }: InputCurrencyProps) => {
    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const newValue = e.target.value.replace(/\D/g, '')
 
-      if (newValue == '' || Number(newValue) == 0) {
+      if (newValue == '') {
          return onChange(null)
       }
 
