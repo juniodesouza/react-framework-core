@@ -7,9 +7,7 @@ export const useUpsert = (route: string, id?: string | undefined) => {
 
    return useMutation({
       mutationFn: async (data: Record<string, any>) => {
-         const response = id
-            ? await api.patch(`${route}/${id}`, data)
-            : await api.post(route, data)
+         const response = id ? await api.patch(`${route}/${id}`, data) : await api.post(route, data)
          return response.data
       },
       onSuccess: () => {

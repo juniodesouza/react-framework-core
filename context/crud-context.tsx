@@ -13,9 +13,7 @@ interface CrudProviderProps {
 }
 
 export const CrudProvider = ({ api, children }: CrudProviderProps) => {
-   return (
-      <CrudContext.Provider value={{ api }}>{children}</CrudContext.Provider>
-   )
+   return <CrudContext.Provider value={{ api }}>{children}</CrudContext.Provider>
 }
 
 export const useCrud = (): CrudContextType => {

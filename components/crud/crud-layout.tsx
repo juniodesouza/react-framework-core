@@ -41,9 +41,7 @@ const CrudLayout = ({ children, title, actions }: CrudLayoutProps) => {
 
    function removePageAction(name: string) {
       setPageActions((prevActions) =>
-         Object.fromEntries(
-            Object.entries(prevActions).filter(([key]) => key !== name)
-         )
+         Object.fromEntries(Object.entries(prevActions).filter(([key]) => key !== name))
       )
    }
 

@@ -7,8 +7,7 @@ const apiErrorCodes = { ...fwApiErrorCodes, ...projectApiErrorCodes }
 
 export function handleApiError(error: unknown) {
    if (error instanceof AxiosError) {
-      const statusOrCode =
-         error.code === 'ERR_NETWORK' ? 'ERR_NETWORK' : error.response?.status
+      const statusOrCode = error.code === 'ERR_NETWORK' ? 'ERR_NETWORK' : error.response?.status
 
       const apiErrorCode = error.response?.data?.code
       const errorCodeData = apiErrorCode ? apiErrorCodes[apiErrorCode] : null
@@ -19,8 +18,7 @@ export function handleApiError(error: unknown) {
 
       const description = errorCodeData
          ? errorCodeData.description
-         : error.response?.data?.message ||
-           'Ocorreu um problema ao se conectar com o servidor.'
+         : error.response?.data?.message || 'Ocorreu um problema ao se conectar com o servidor.'
 
       toast({
          title,

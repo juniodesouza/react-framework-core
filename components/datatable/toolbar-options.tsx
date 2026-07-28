@@ -13,9 +13,7 @@ const DataTableToolbarOptions = () => {
    const context = useContext(DataTableContext)
 
    if (context === null)
-      throw new Error(
-         '`DataTableToolbarOptions` must be used within `DataTable`'
-      )
+      throw new Error('`DataTableToolbarOptions` must be used within `DataTable`')
 
    const { tableActions, tableActionsStyle } = useDataTable()
 
@@ -26,11 +24,7 @@ const DataTableToolbarOptions = () => {
          <div className="relative flex items-center">
             <DropdownMenu>
                <DropdownMenuTrigger asChild>
-                  <Button
-                     variant="ghost"
-                     size="icon"
-                     className="h-8 border border-dashed text-xs"
-                  >
+                  <Button variant="ghost" size="icon" className="h-8 border border-dashed text-xs">
                      <MoreVertical className="size-4" />
                   </Button>
                </DropdownMenuTrigger>
@@ -55,10 +49,7 @@ const DataTableToolbarOptions = () => {
    }
 
    return (
-      <div
-         className="ml-2 flex items-center gap-2"
-         data-testid="datatable-toolbar-options"
-      >
+      <div className="ml-2 flex items-center gap-2" data-testid="datatable-toolbar-options">
          {Object.keys(tableActions).map((key) => (
             <Button
                key={key}

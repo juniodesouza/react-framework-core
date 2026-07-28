@@ -162,9 +162,7 @@ const DataTable = forwardRef(
    ) => {
       const [data, setData] = useState<TableData>([])
       const [search, setSearch] = useState<string>(filters.search)
-      const [currentPage, setCurrentPage] = useState<number>(
-         filters.currentPage
-      )
+      const [currentPage, setCurrentPage] = useState<number>(filters.currentPage)
       const [pageSize, setPageSize] = useState<number>(filters.pageSize)
       const [totalRecords, setTotalRecords] = useState<number>(0)
       const [totalPages, setTotalPages] = useState<number>(0)
@@ -185,9 +183,7 @@ const DataTable = forwardRef(
          .join(',')
 
       const whereFilter = useMemo(() => {
-         const where: Record<string, unknown> = filters.where
-            ? structuredClone(filters.where)
-            : {}
+         const where: Record<string, unknown> = filters.where ? structuredClone(filters.where) : {}
 
          Object.keys(tableFilters).forEach((key) => {
             if (tableFilters[key]) {
@@ -319,8 +315,7 @@ const DataTable = forwardRef(
 const useDataTable = () => {
    const context = useContext(DataTableContext)
 
-   if (context === undefined)
-      throw new Error('useDataTable must be used within DataTable')
+   if (context === undefined) throw new Error('useDataTable must be used within DataTable')
 
    return context
 }

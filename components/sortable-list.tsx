@@ -25,14 +25,9 @@ interface SortableItemProps {
 }
 
 const SortableItem = ({ id, children, className }: SortableItemProps) => {
-   const {
-      attributes,
-      listeners,
-      setNodeRef,
-      transform,
-      transition,
-      isDragging,
-   } = useSortable({ id })
+   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+      id,
+   })
 
    const style = {
       transform: CSS.Transform.toString(transform),
@@ -93,9 +88,7 @@ export const SortableList = <T extends { order: number; id: number }>({
          return
       }
 
-      const oldIndex = items.findIndex(
-         (item) => item.id.toString() === active.id
-      )
+      const oldIndex = items.findIndex((item) => item.id.toString() === active.id)
       const newIndex = items.findIndex((item) => item.id.toString() === over.id)
 
       if (oldIndex === -1 || newIndex === -1) {
@@ -113,21 +106,14 @@ export const SortableList = <T extends { order: number; id: number }>({
    }
 
    return (
-      <DndContext
-         sensors={sensors}
-         collisionDetection={closestCenter}
-         onDragEnd={handleDragEnd}
-      >
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
          <SortableContext
             items={items.map((item) => item.id.toString())}
             strategy={verticalListSortingStrategy}
          >
             <div className={cn('space-y-2', className)}>
                {items.map((item, index) => (
-                  <SortableItem
-                     key={item.id.toString()}
-                     id={item.id.toString()}
-                  >
+                  <SortableItem key={item.id.toString()} id={item.id.toString()}>
                      {renderItem(item, index)}
                   </SortableItem>
                ))}

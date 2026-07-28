@@ -7,11 +7,7 @@ interface CrudFieldCharCountProps {
    language: Language
 }
 
-export function CrudFieldCharCount({
-   value,
-   config,
-   language,
-}: CrudFieldCharCountProps) {
+export function CrudFieldCharCount({ value, config, language }: CrudFieldCharCountProps) {
    if (!('charCount' in config) || !config.charCount) {
       return null
    }
@@ -22,10 +18,7 @@ export function CrudFieldCharCount({
    return (
       <span className="text-[0.8rem] text-muted-foreground">
          {maxLength
-            ? `${Math.max(
-                 0,
-                 maxLength - (parsedValue?.length || 0)
-              )} caracteres restantes`
+            ? `${Math.max(0, maxLength - (parsedValue?.length || 0))} caracteres restantes`
             : `${value?.length || 0} caracteres`}
       </span>
    )

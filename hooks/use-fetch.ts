@@ -2,11 +2,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/services/api.service'
 
-export const useFetch = <T = any>(
-   route: string,
-   params: any,
-   enabled: boolean = true
-) => {
+export const useFetch = <T = any>(route: string, params: any, enabled: boolean = true) => {
    return useQuery<T>({
       queryKey: [route, params],
       queryFn: async () => {

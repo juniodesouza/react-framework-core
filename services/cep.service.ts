@@ -38,13 +38,8 @@ interface AwesomeCepResponse {
 
 function mapAwesomeToCepInfo(data: AwesomeCepResponse) {
    const digits = data.cep.replace(/\D/g, '')
-   const cepFormatted =
-      digits.length === 8
-         ? `${digits.slice(0, 5)}-${digits.slice(5)}`
-         : data.cep
-   const street =
-      data.address?.trim() ||
-      [data.address_type, data.address_name].join(' ').trim()
+   const cepFormatted = digits.length === 8 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : data.cep
+   const street = data.address?.trim() || [data.address_type, data.address_name].join(' ').trim()
 
    return {
       cep: cepFormatted,
@@ -61,10 +56,9 @@ export class CepService {
    static async getCepInfo(cep: string): Promise<CepLookupResult | null> {
       if (cep.length < 8) return null
       try {
-         const response = await axios.get<ViaCepResponse>(
-            `https://viacep.com.br/ws/${cep}/json/`,
-            { timeout: 5000 }
-         )
+         const response = await axios.get<ViaCepResponse>(`https://viacep.com.br/ws/${cep}/json/`, {
+            timeout: 5000,
+         })
          const data = response.data
          if (data.erro) return null
          return {
@@ -85,7 +79,9 @@ export class CepService {
       try {
          const response = await axios.get<AwesomeCepResponse>(
             `https://cep.awesomeapi.com.br/json/${cep}`,
-            { timeout: 5000 }
+            {
+               timeout: 5000,
+            }
          )
          return mapAwesomeToCepInfo(response.data)
       } catch (error) {

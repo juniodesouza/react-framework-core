@@ -66,18 +66,9 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
            field: K,
            callback: (value: U) => void
         ) => void
-        setFieldVisibility: <K extends keyof T['fields']>(
-           field: K,
-           value: boolean
-        ) => void
-        setFieldLabel: <K extends keyof T['fields']>(
-           field: K,
-           value: string
-        ) => void
-        setFieldConfig: <
-           K extends keyof T['fields'],
-           C extends T['fields'][K]['config'],
-        >(
+        setFieldVisibility: <K extends keyof T['fields']>(field: K, value: boolean) => void
+        setFieldLabel: <K extends keyof T['fields']>(field: K, value: string) => void
+        setFieldConfig: <K extends keyof T['fields'], C extends T['fields'][K]['config']>(
            field: K,
            config: Partial<C>
         ) => void
@@ -89,9 +80,7 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
            field: K,
            callback: (data: Record<F, U>) => Record<string, unknown>
         ) => void
-        getFieldOptions: <K extends keyof T['fields']>(
-           field: K
-        ) => SelectConfig['itens'] | null
+        getFieldOptions: <K extends keyof T['fields']>(field: K) => SelectConfig['itens'] | null
         getFieldOption: <K extends keyof T['fields']>(
            field: K,
            value: string
@@ -102,10 +91,7 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
         ) => void
         setShowButtonSubmit: (show: boolean) => void
         setShowButtonCancel: (show: boolean) => void
-        setFormDivider: <K extends keyof T['fields']>(
-           field: K,
-           label: string
-        ) => void
+        setFormDivider: <K extends keyof T['fields']>(field: K, label: string) => void
      }
    | undefined
 
@@ -153,16 +139,13 @@ const CrudEdit = <T extends ModelConfig>({
       [key: string]: (data: Record<string, unknown>) => Record<string, unknown>
    }>({})
    const formInstanceRef = useRef<UseFormReturn | null>(null)
-   const onBeforeSaveRef =
-      useRef<(data: Record<string, unknown>) => Promise<boolean>>()
+   const onBeforeSaveRef = useRef<(data: Record<string, unknown>) => Promise<boolean>>()
    const onAfterSaveRef = useRef<() => Promise<boolean>>()
    const onCreateInitRef = useRef<() => void>()
    const onEditInitRef = useRef<() => void>()
 
    const [isSending, setIsSending] = useState<boolean>(false)
-   const [tabsState, setTabState] = useState<Tabs | undefined>(
-      getInitialTabsState
-   )
+   const [tabsState, setTabState] = useState<Tabs | undefined>(getInitialTabsState)
 
    const formFields = useMemo(() => {
       const clonedFields = structuredClone(model.fields)
@@ -217,9 +200,7 @@ const CrudEdit = <T extends ModelConfig>({
          const formInstance = getFormInstance()
          formInstance?.setValue(field as string, value)
       } else {
-         throw new Error(
-            `setValue: Field ${field as string} not found in model`
-         )
+         throw new Error(`setValue: Field ${field as string} not found in model`)
       }
    }
 
@@ -231,9 +212,7 @@ const CrudEdit = <T extends ModelConfig>({
          const formInstance = getFormInstance()
          return formInstance?.getValues(field as string)
       } else {
-         throw new Error(
-            `getValue: Field ${field as string} not found in model`
-         )
+         throw new Error(`getValue: Field ${field as string} not found in model`)
       }
    }
 
@@ -245,9 +224,7 @@ const CrudEdit = <T extends ModelConfig>({
       return formInstanceRef.current
    }
 
-   function onBeforeSave(
-      callback: (data: Record<string, unknown>) => Promise<boolean>
-   ) {
+   function onBeforeSave(callback: (data: Record<string, unknown>) => Promise<boolean>) {
       onBeforeSaveRef.current = callback
    }
 
@@ -268,9 +245,7 @@ const CrudEdit = <T extends ModelConfig>({
       U extends ReferencesTypes[T['fields'][K]['type']] | null,
    >(field: K, callback: (value: U) => void): void {
       if (field in fields) {
-         watchers.current[field as string] = callback as (
-            value: AnyTypes
-         ) => void
+         watchers.current[field as string] = callback as (value: AnyTypes) => void
       } else {
          throw new Error(`watch: Field ${field as string} not found in model`)
       }
@@ -281,15 +256,11 @@ const CrudEdit = <T extends ModelConfig>({
       F extends keyof T['fields'],
       U extends ReferencesTypes[T['fields'][K]['type']] | null,
    >(field: K, callback: (data: Record<F, U>) => Record<string, unknown>) {
-      autoCompleteDependenciesRef.current[field as string] = (
-         data: Record<string, unknown>
-      ) => callback(data as Record<F, U>)
+      autoCompleteDependenciesRef.current[field as string] = (data: Record<string, unknown>) =>
+         callback(data as Record<F, U>)
    }
 
-   function setFieldVisibility<K extends keyof T['fields']>(
-      field: K,
-      value: boolean
-   ) {
+   function setFieldVisibility<K extends keyof T['fields']>(field: K, value: boolean) {
       setFields((prevFields: Fields) => {
          const newFields = { ...prevFields }
          newFields[field].config.show = value
@@ -297,10 +268,7 @@ const CrudEdit = <T extends ModelConfig>({
       })
    }
 
-   function setFieldLabel<K extends keyof T['fields']>(
-      field: K,
-      value: string
-   ) {
+   function setFieldLabel<K extends keyof T['fields']>(field: K, value: string) {
       setFields((prevFields) => {
          const newFields = { ...prevFields }
          newFields[field].label = value
@@ -308,27 +276,20 @@ const CrudEdit = <T extends ModelConfig>({
       })
    }
 
-   function setFormDivider<K extends keyof T['fields']>(
-      field: K,
-      label: string
-   ) {
+   function setFormDivider<K extends keyof T['fields']>(field: K, label: string) {
       if (!(field in fields)) {
-         throw new Error(
-            `setFormDivider: Field ${field as string} not found in model`
-         )
+         throw new Error(`setFormDivider: Field ${field as string} not found in model`)
       }
 
       setFormDividers((prev) => ({ ...prev, [field as string]: label }))
    }
 
-   function setFieldConfig<
-      K extends keyof T['fields'],
-      C extends FieldConfig = FieldConfig,
-   >(field: K, config: Partial<C>) {
+   function setFieldConfig<K extends keyof T['fields'], C extends FieldConfig = FieldConfig>(
+      field: K,
+      config: Partial<C>
+   ) {
       if (fields && !(field in fields)) {
-         throw new Error(
-            `setFieldConfig: Field ${field as string} not found in model`
-         )
+         throw new Error(`setFieldConfig: Field ${field as string} not found in model`)
       }
 
       setFields((prevFields) => {
@@ -338,9 +299,7 @@ const CrudEdit = <T extends ModelConfig>({
       })
    }
 
-   function getFieldOptions<K extends keyof T['fields']>(
-      field: K
-   ): SelectConfig['itens'] | null {
+   function getFieldOptions<K extends keyof T['fields']>(field: K): SelectConfig['itens'] | null {
       const config = fields[field].config as SelectConfig
 
       if (fields[field].type === 'select') {
@@ -451,9 +410,7 @@ const CrudEdit = <T extends ModelConfig>({
          }
 
          toast({
-            description: id
-               ? 'Alterações salvas com sucesso!'
-               : 'Cadastro realizado com sucesso!',
+            description: id ? 'Alterações salvas com sucesso!' : 'Cadastro realizado com sucesso!',
             variant: 'success',
             duration: 1500,
          })
@@ -464,9 +421,7 @@ const CrudEdit = <T extends ModelConfig>({
             onComplete({
                id: response.id,
                shoudKeepOnEdit: Boolean(
-                  !id &&
-                     tabsState &&
-                     Object.values(tabsState).some((tab) => !tab.hidden)
+                  !id && tabsState && Object.values(tabsState).some((tab) => !tab.hidden)
                ),
             })
          }
@@ -567,8 +522,7 @@ const CrudEdit = <T extends ModelConfig>({
       () =>
          Object.values(fields).some(
             (field) =>
-               ('inputType' in field.config &&
-                  field.config.inputType === 'multilanguage') ||
+               ('inputType' in field.config && field.config.inputType === 'multilanguage') ||
                ('multilanguage' in field.config && field.config.multilanguage)
          ),
       [fields]
@@ -614,9 +568,7 @@ const CrudEdit = <T extends ModelConfig>({
 }
 
 const useCrudEdit = <T extends ModelConfig>(model: T) => {
-   const context = useContext(CrudEditContext) as CrudEditContextType<
-      typeof model
-   >
+   const context = useContext(CrudEditContext) as CrudEditContextType<typeof model>
    if (!context) {
       throw new Error('useCrudEdit must be used within a CrudEditProvider')
    }

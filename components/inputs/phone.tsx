@@ -44,8 +44,7 @@ const InputPhone = ({ field, props, name }: InputPhoneProps) => {
    }
 
    const maxLength = useMemo(() => {
-      const currentCountry =
-         parsePhoneNumber(value ?? '')?.country ?? selectedCountry
+      const currentCountry = parsePhoneNumber(value ?? '')?.country ?? selectedCountry
 
       const exampleNumber = getExampleNumber(currentCountry, examples)
 

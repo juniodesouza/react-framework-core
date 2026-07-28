@@ -18,9 +18,7 @@ import { UseFormReturn } from 'react-hook-form'
 const DataTableToolbarFilter = () => {
    const context = useContext(DataTableContext)
    if (context === null) {
-      throw new Error(
-         '`DataTableToolbarFilter` must be used within `DataTable`'
-      )
+      throw new Error('`DataTableToolbarFilter` must be used within `DataTable`')
    }
 
    const {
@@ -54,11 +52,7 @@ const DataTableToolbarFilter = () => {
             field.config.placeholder = undefined
          }
 
-         if (
-            ['textarea', 'texteditor', 'file', 'color', 'phone'].includes(
-               field.type
-            )
-         ) {
+         if (['textarea', 'texteditor', 'file', 'color', 'phone'].includes(field.type)) {
             field.type = 'string'
          }
 
@@ -107,10 +101,7 @@ const DataTableToolbarFilter = () => {
    return (
       <Sheet open={openFilter} onOpenChange={setOpenFilter}>
          <SheetTrigger asChild data-testid="datatable-toolbar-filter">
-            <Button
-               variant="ghost"
-               className="ml-2 h-8 border border-dashed text-xs"
-            >
+            <Button variant="ghost" className="ml-2 h-8 border border-dashed text-xs">
                <FilterIcon size={12} />
                <span>Filtrar</span>
             </Button>

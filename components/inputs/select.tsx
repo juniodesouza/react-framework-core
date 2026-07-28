@@ -13,10 +13,7 @@ import { FieldSelect, ReferencesTypes } from '../../types'
 
 interface InputSelectProps {
    field: FieldSelect
-   props: ControllerRenderProps<
-      { [x: string]: ReferencesTypes['select'] | null },
-      string
-   >
+   props: ControllerRenderProps<{ [x: string]: ReferencesTypes['select'] | null }, string>
    name: string
 }
 
@@ -36,10 +33,7 @@ const InputSelect = ({ field, props, name }: InputSelectProps) => {
                   {group.label}
                </SelectLabel>
                {group.items.map((item, itemIndex) => (
-                  <SelectItem
-                     value={item.value.toString()}
-                     key={`${groupIndex}-${itemIndex}`}
-                  >
+                  <SelectItem value={item.value.toString()} key={`${groupIndex}-${itemIndex}`}>
                      {item.label}
                   </SelectItem>
                ))}
@@ -60,11 +54,7 @@ const InputSelect = ({ field, props, name }: InputSelectProps) => {
    }
 
    return (
-      <Select
-         onValueChange={handleChange}
-         value={value ?? ''}
-         disabled={config.disabled}
-      >
+      <Select onValueChange={handleChange} value={value ?? ''} disabled={config.disabled}>
          <FormControl>
             <SelectTrigger data-testid={`form-input-${name}`}>
                <SelectValue placeholder={config.placeholder ?? 'Selecione'} />

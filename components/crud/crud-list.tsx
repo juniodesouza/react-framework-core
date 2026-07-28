@@ -112,20 +112,15 @@ const CrudList = <T extends ModelConfig>({
 
    const [openAlert, setOpenAlert] = useState<boolean>(false)
    const [id, setId] = useState<string>('')
-   const [deleteDialogContent, setDeleteDialogContentState] =
-      useState<DeleteDialogContent>({
-         title: DEFAULT_DELETE_DIALOG_TITLE,
-         description: DEFAULT_DELETE_DIALOG_DESCRIPTION,
-      })
+   const [deleteDialogContent, setDeleteDialogContentState] = useState<DeleteDialogContent>({
+      title: DEFAULT_DELETE_DIALOG_TITLE,
+      description: DEFAULT_DELETE_DIALOG_DESCRIPTION,
+   })
 
    const [tableActions, setTableActions] = useState<DataTableActions>({})
-   const [tableActionsStyle, setTableActionsStyle] = useState<
-      'inline' | 'collapse'
-   >('inline')
+   const [tableActionsStyle, setTableActionsStyle] = useState<'inline' | 'collapse'>('inline')
    const [rowActions, setRowActions] = useState<DataTableRowActions>({})
-   const [rowActionsStyle, setRowActionsStyle] = useState<
-      'inline' | 'collapse'
-   >('collapse')
+   const [rowActionsStyle, setRowActionsStyle] = useState<'inline' | 'collapse'>('collapse')
    const [isDeleting, setIsDeleting] = useState<boolean>(false)
 
    useMediator(`refresh-table:${model.route}`, () => {
@@ -302,42 +297,26 @@ const CrudList = <T extends ModelConfig>({
             fields={model.fields}
             route={model.route}
             filters={filters}
-            tableActions={
-               Object.keys(tableActions).length > 0 ? tableActions : undefined
-            }
+            tableActions={Object.keys(tableActions).length > 0 ? tableActions : undefined}
             tableActionsStyle={tableActionsStyle}
-            rowActions={
-               Object.keys(rowActions).length > 0 ? rowActions : undefined
-            }
+            rowActions={Object.keys(rowActions).length > 0 ? rowActions : undefined}
             rowActionsStyle={rowActionsStyle}
             onRefreshTable={handleRefreshTable}
             onRefetchTable={handleOnRefetchTable}
             fieldFormatters={formatters}
-            filterAutoCompleteDependencies={
-               filterAutoCompleteDependenciesRef.current
-            }
+            filterAutoCompleteDependencies={filterAutoCompleteDependenciesRef.current}
          />
          {children}
          <AlertDialog open={openAlert} onOpenChange={setOpenAlert}>
             <AlertDialogContent>
                <AlertDialogHeader>
-                  <AlertDialogTitle>
-                     {deleteDialogContent.title}
-                  </AlertDialogTitle>
-                  <AlertDialogDescription>
-                     {deleteDialogContent.description}
-                  </AlertDialogDescription>
+                  <AlertDialogTitle>{deleteDialogContent.title}</AlertDialogTitle>
+                  <AlertDialogDescription>{deleteDialogContent.description}</AlertDialogDescription>
                </AlertDialogHeader>
                <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <Button
-                     onClick={handleDelete}
-                     variant={'destructive'}
-                     disabled={isDeleting}
-                  >
-                     {isDeleting && (
-                        <LoaderCircleIcon className="h-4 w-4 animate-spin" />
-                     )}
+                  <Button onClick={handleDelete} variant={'destructive'} disabled={isDeleting}>
+                     {isDeleting && <LoaderCircleIcon className="h-4 w-4 animate-spin" />}
                      Excluir
                   </Button>
                </AlertDialogFooter>
@@ -348,9 +327,7 @@ const CrudList = <T extends ModelConfig>({
 }
 
 const useCrudList = <T extends ModelConfig>(model: T) => {
-   const context = useContext(CrudListContext) as CrudListContextType<
-      typeof model
-   >
+   const context = useContext(CrudListContext) as CrudListContextType<typeof model>
    if (!context) {
       throw new Error('useCrudList must be used within a CrudListProvider')
    }

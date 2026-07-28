@@ -9,16 +9,12 @@ import DataTableToolbarRefresh from './toolbar-refresh'
 const DataTableToolbar = () => {
    const context = useContext(DataTableContext)
 
-   if (context === null)
-      throw new Error('`DataTableToolbar` must be used within `DataTable`')
+   if (context === null) throw new Error('`DataTableToolbar` must be used within `DataTable`')
 
    return (
       <div data-testid="datatable-toolbar">
          <div className="flex items-center">
-            <div
-               className="flex flex-1 items-center"
-               data-testid="datatable-toolbar-search"
-            >
+            <div className="flex flex-1 items-center" data-testid="datatable-toolbar-search">
                <DataTableToolbarSearch />
             </div>
             <DataTableToolbarOptions />

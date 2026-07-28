@@ -5,11 +5,7 @@ import { FieldPassword } from '../../types'
 import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import {
-   Popover,
-   PopoverContent,
-   PopoverTrigger,
-} from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 
 interface InputPasswordProps {
@@ -69,10 +65,7 @@ const InputPassword = ({ field, props, name }: InputPasswordProps) => {
                {config.criteria?.map((item) => {
                   const ok = item.reg.test(value ?? '')
                   return (
-                     <li
-                        key={item.label}
-                        className={ok ? 'text-green-600' : 'text-red-600'}
-                     >
+                     <li key={item.label} className={ok ? 'text-green-600' : 'text-red-600'}>
                         {item.label}
                      </li>
                   )
@@ -85,11 +78,7 @@ const InputPassword = ({ field, props, name }: InputPasswordProps) => {
    return (
       <Popover open={openCriteria}>
          <PopoverTrigger asChild>{inputComponent}</PopoverTrigger>
-         <PopoverContent
-            className="p-0"
-            align="start"
-            onOpenAutoFocus={(e) => e.preventDefault()}
-         >
+         <PopoverContent className="p-0" align="start" onOpenAutoFocus={(e) => e.preventDefault()}>
             {criteriaComponent}
          </PopoverContent>
       </Popover>

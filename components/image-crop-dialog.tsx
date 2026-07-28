@@ -8,11 +8,7 @@ import {
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog'
-import {
-   ImageCrop,
-   ImageCropApply,
-   ImageCropContent,
-} from '@/components/ui/image-crop'
+import { ImageCrop, ImageCropApply, ImageCropContent } from '@/components/ui/image-crop'
 
 interface ImageCropDialogProps {
    open: boolean

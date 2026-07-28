@@ -79,14 +79,7 @@ const CrudInput = ({ field, props, route, name }: CrudInputProps) => {
          return <InputTextarea field={field} props={props} name={name} />
 
       case 'texteditor':
-         return (
-            <InputTextEditor
-               field={field}
-               props={props}
-               route={route}
-               name={name}
-            />
-         )
+         return <InputTextEditor field={field} props={props} route={route} name={name} />
 
       case 'time':
          return <InputTime field={field} props={props} name={name} />

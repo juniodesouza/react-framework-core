@@ -65,9 +65,7 @@ const CrudEditTab = ({ children, model, tabs }: CrudEditTabProps) => {
 const useCrudEditTab = () => {
    const context = useContext(CrudEditTabContext)
    if (!context) {
-      throw new Error(
-         'useCrudEditTab must be used within a CrudEditTabProvider'
-      )
+      throw new Error('useCrudEditTab must be used within a CrudEditTabProvider')
    }
    return context
 }

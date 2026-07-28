@@ -70,10 +70,7 @@ const CrudListPage = ({
          newParams.delete('q')
       }
 
-      if (
-         filters.currentPage &&
-         filters.currentPage != DEFAULT_FILTERS.currentPage
-      ) {
+      if (filters.currentPage && filters.currentPage != DEFAULT_FILTERS.currentPage) {
          newParams.set('_page', filters.currentPage.toString())
       } else {
          newParams.delete('_page')
@@ -93,14 +90,8 @@ const CrudListPage = ({
                if (value instanceof Date) {
                   newParams.set(`${key}`, format(value, 'yyyy-MM-dd'))
                } else if (typeof value === 'object') {
-                  newParams.set(
-                     `${key}`,
-                     (value as { id: number }).id.toString()
-                  )
-                  newParams.set(
-                     `${key}_label`,
-                     (value as { label: string }).label
-                  )
+                  newParams.set(`${key}`, (value as { id: number }).id.toString())
+                  newParams.set(`${key}_label`, (value as { label: string }).label)
                } else {
                   newParams.set(`${key}`, value.toString())
                }
@@ -128,18 +119,13 @@ const CrudListPage = ({
 
    const filters: Filters = {
       search: searchParams.get('q') || '',
-      currentPage: parseInt(
-         searchParams.get('_page') || DEFAULT_FILTERS.currentPage.toString()
-      ),
-      pageSize: parseInt(
-         searchParams.get('_size') || DEFAULT_FILTERS.pageSize.toString()
-      ),
+      currentPage: parseInt(searchParams.get('_page') || DEFAULT_FILTERS.currentPage.toString()),
+      pageSize: parseInt(searchParams.get('_size') || DEFAULT_FILTERS.pageSize.toString()),
       tableFilters: Object.fromEntries(
          Array.from(searchParams.entries())
             .filter(
                ([key]: [string, string]) =>
-                  !key.startsWith('_') &&
-                  Object.keys(model.fields).includes(key)
+                  !key.startsWith('_') && Object.keys(model.fields).includes(key)
             )
             .map(([key, value]) => {
                if (searchParams.get(`${key}_label`)) {
@@ -177,12 +163,7 @@ const CrudListPage = ({
          {beforeComponent}
          <Card>
             <CardContent className="p-4 pt-6">
-               <CrudList
-                  model={model}
-                  onEdit={handleEdit}
-                  onRefresh={onRefresh}
-                  filters={filters}
-               >
+               <CrudList model={model} onEdit={handleEdit} onRefresh={onRefresh} filters={filters}>
                   {children}
                </CrudList>
             </CardContent>

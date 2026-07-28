@@ -6,10 +6,7 @@ import { FieldRadio, ReferencesTypes } from '../../types'
 
 interface InputRadioProps {
    field: FieldRadio
-   props: ControllerRenderProps<
-      { [x: string]: ReferencesTypes['radio'] | null },
-      string
-   >
+   props: ControllerRenderProps<{ [x: string]: ReferencesTypes['radio'] | null }, string>
    name: string
 }
 

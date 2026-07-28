@@ -1,7 +1,4 @@
-export const apiErrorCodes: Record<
-   string,
-   { title: string; description: string }
-> = {
+export const apiErrorCodes: Record<string, { title: string; description: string }> = {
    USER_NOT_FOUND: {
       title: 'Usuário não encontrado',
       description: 'O usuário solicitado não foi encontrado',
@@ -24,8 +21,7 @@ export const apiErrorCodes: Record<
    },
    UNIQUE_CONSTRAINT_VIOLATION: {
       title: 'Informação já cadastrada',
-      description:
-         'Já existe um cadastro com a mesma informação. Verifique os dados informados.',
+      description: 'Já existe um cadastro com a mesma informação. Verifique os dados informados.',
    },
    FOREIGN_KEY_CONSTRAINT_FAILED: {
       title: 'Não foi possível concluir a exclusão',

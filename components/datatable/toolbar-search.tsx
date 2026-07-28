@@ -15,10 +15,7 @@ const formSchema = z.object({
 const DataTableToolbarSearch = () => {
    const context = useContext(DataTableContext)
 
-   if (context === null)
-      throw new Error(
-         '`DataTableToolbarSearch` must be used within `DataTable`'
-      )
+   if (context === null) throw new Error('`DataTableToolbarSearch` must be used within `DataTable`')
 
    const { search, setSearch, fields } = useDataTable()
 
@@ -83,9 +80,7 @@ const DataTableToolbarSearch = () => {
                                     ? `Pesquise por ${searchPlaceholder}...`
                                     : 'Pesquisar...'
                               }
-                              className={`w-full rounded-lg bg-background pl-8 ${
-                                 searchValue ? 'pr-8' : ''
-                              }`}
+                              className={`w-full rounded-lg bg-background pl-8 ${searchValue ? 'pr-8' : ''}`}
                            />
                         </FormControl>
                      </FormItem>

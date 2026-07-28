@@ -192,10 +192,7 @@ export function isValidCnpj(cnpj: string): boolean {
    const calcDigit = (base: string, weights: number[]) => {
       const sum = base
          .split('')
-         .reduce(
-            (acc, char, i) => acc + (char.charCodeAt(0) - 48) * weights[i],
-            0
-         )
+         .reduce((acc, char, i) => acc + (char.charCodeAt(0) - 48) * weights[i], 0)
 
       const rest = sum % 11
       return rest < 2 ? 0 : 11 - rest

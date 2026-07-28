@@ -7,11 +7,7 @@ import {
    TableRow,
 } from '@/components/ui/table'
 import { Field, ModelConfig, ModelData } from '../../types'
-import {
-   DataTableContext,
-   DataTableRowActions,
-   useDataTable,
-} from './data-table'
+import { DataTableContext, DataTableRowActions, useDataTable } from './data-table'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useContext } from 'react'
 import { Button } from '@/components/ui/button'
@@ -21,12 +17,7 @@ import {
    DropdownMenuItem,
    DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import {
-   Tooltip,
-   TooltipContent,
-   TooltipProvider,
-   TooltipTrigger,
-} from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { MoreVertical } from 'lucide-react'
 import { format } from 'date-fns'
 import { formatCurrency } from '@/lib/utils'
@@ -35,11 +26,7 @@ const formatDataTable = (
    field: Field,
    value: unknown,
    rowData: unknown,
-   customFormatter?: (props: {
-      value: unknown
-      field: Field
-      rowData: unknown
-   }) => React.ReactNode
+   customFormatter?: (props: { value: unknown; field: Field; rowData: unknown }) => React.ReactNode
 ): React.ReactNode => {
    if (customFormatter) {
       return customFormatter({ value, field, rowData })
@@ -77,9 +64,7 @@ const formatDataTable = (
    }
 
    if (field.type == 'float') {
-      const floatValue = (value as number)
-         .toFixed(field.config.decimalPlaces)
-         .replace('.', ',')
+      const floatValue = (value as number).toFixed(field.config.decimalPlaces).replace('.', ',')
 
       if ('suffix' in field.config && field.config.suffix) {
          return floatValue + field.config.suffix
@@ -98,18 +83,12 @@ const formatDataTable = (
    }
 
    if (field.type == 'autocomplete') {
-      if (
-         typeof value === 'object' &&
-         (value as { label: string })?.label !== null
-      ) {
+      if (typeof value === 'object' && (value as { label: string })?.label !== null) {
          return (value as { label: string }).label
       }
    }
 
-   if (
-      'inputType' in field.config &&
-      field.config.inputType === 'multilanguage'
-   ) {
+   if ('inputType' in field.config && field.config.inputType === 'multilanguage') {
       try {
          const translations = JSON.parse(value as string)
          return translations['pt']
@@ -135,26 +114,18 @@ type RowActionsCellProps = {
    style: 'inline' | 'collapse'
 }
 
-const RowActionsCell = ({
-   rowData,
-   rowActions,
-   style,
-}: RowActionsCellProps) => {
+const RowActionsCell = ({ rowData, rowActions, style }: RowActionsCellProps) => {
    const id = rowData.id as string
    const modelData = rowData as ModelData<ModelConfig>
 
    const isDisabled = (key: string) =>
-      rowActions[key].disabled
-         ? rowActions[key].disabled!(id, modelData)
-         : false
+      rowActions[key].disabled ? rowActions[key].disabled!(id, modelData) : false
 
    const handleClick = (key: string) => {
       rowActions[key].onClick(id, modelData)
    }
 
-   const visibleActionKeys = Object.keys(rowActions).filter(
-      (key) => !isDisabled(key)
-   )
+   const visibleActionKeys = Object.keys(rowActions).filter((key) => !isDisabled(key))
 
    if (style === 'collapse') {
       if (visibleActionKeys.length === 0) return null
@@ -213,17 +184,9 @@ const RowActionsCell = ({
 const DataTableContent = () => {
    const context = useContext(DataTableContext)
 
-   if (context === null)
-      throw new Error('`DataTableContent` must be used within `DataTable`')
+   if (context === null) throw new Error('`DataTableContent` must be used within `DataTable`')
 
-   const {
-      isLoading,
-      data,
-      fields,
-      rowActions,
-      rowActionsStyle,
-      fieldFormatters,
-   } = useDataTable()
+   const { isLoading, data, fields, rowActions, rowActionsStyle, fieldFormatters } = useDataTable()
 
    return (
       <div data-testid="datatable-content" className="my-3 rounded-md border">
@@ -240,10 +203,7 @@ const DataTableContent = () => {
                      }
                   })}
                   {rowActions && (
-                     <TableHead
-                        data-column="actions"
-                        className="w-[7%] text-center"
-                     >
+                     <TableHead data-column="actions" className="w-[7%] text-center">
                         Ações
                      </TableHead>
                   )}

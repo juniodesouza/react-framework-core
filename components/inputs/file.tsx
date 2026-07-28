@@ -20,13 +20,7 @@ interface InputFileProps {
    container?: string
 }
 
-const InputFile = ({
-   field,
-   props,
-   route,
-   name,
-   container,
-}: InputFileProps) => {
+const InputFile = ({ field, props, route, name, container }: InputFileProps) => {
    const config = field.config
    const { value, onChange } = props
 
@@ -194,9 +188,7 @@ const InputFile = ({
                )}
                data-testid={`form-input-${name}`}
             >
-               <span className="truncate">
-                  {plainValue ?? getInputPlaceholder()}
-               </span>
+               <span className="truncate">{plainValue ?? getInputPlaceholder()}</span>
                <div className="top-0.3 absolute right-0.5 h-8 w-8">
                   {isUploading && (
                      <div className="flex h-full items-center justify-center ">
@@ -215,24 +207,21 @@ const InputFile = ({
                      </Button>
                   )}
 
-                  {!isUploading &&
-                     !isCropping &&
-                     plainValue &&
-                     !config.disabled && (
-                        <Button
-                           type="button"
-                           variant="outline"
-                           size="icon"
-                           className="h-8 w-8 border-none bg-transparent shadow-none"
-                           onClick={(event) => {
-                              event.preventDefault()
-                              event.stopPropagation()
-                              handleRemove()
-                           }}
-                        >
-                           <Trash2Icon />
-                        </Button>
-                     )}
+                  {!isUploading && !isCropping && plainValue && !config.disabled && (
+                     <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        className="h-8 w-8 border-none bg-transparent shadow-none"
+                        onClick={(event) => {
+                           event.preventDefault()
+                           event.stopPropagation()
+                           handleRemove()
+                        }}
+                     >
+                        <Trash2Icon />
+                     </Button>
+                  )}
                </div>
             </div>
             <FormControl>

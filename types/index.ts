@@ -296,10 +296,7 @@ export interface SelectConfigWithItems extends FieldConfig {
     * Items to be displayed in the select.
     * @example [{ value: '1', label: 'Option 1' }, { value: '2', label: 'Option 2' }]
     */
-   itens: [
-      { value: string; label: string },
-      ...{ value: string; label: string }[],
-   ]
+   itens: [{ value: string; label: string }, ...{ value: string; label: string }[]]
 
    /**
     * Groups of items to be displayed in the select.
@@ -354,10 +351,7 @@ export interface RadioConfig extends FieldConfig {
     * Items to be displayed in the radio group.
     * @example [{ value: '1', label: 'Option 1' }, { value: '2', label: 'Option 2' }]
     */
-   itens: [
-      { value: string; label: string },
-      ...{ value: string; label: string }[],
-   ]
+   itens: [{ value: string; label: string }, ...{ value: string; label: string }[]]
 }
 
 export interface CheckboxConfig extends FieldConfig {
@@ -375,10 +369,7 @@ export interface CheckboxConfig extends FieldConfig {
     * Items to be displayed as checkboxes (multiple selection).
     * @example [{ value: '1', label: 'Option 1' }, { value: '2', label: 'Option 2' }]
     */
-   itens: [
-      { value: string; label: string },
-      ...{ value: string; label: string }[],
-   ]
+   itens: [{ value: string; label: string }, ...{ value: string; label: string }[]]
 
    listStyle?: 'vertical' | 'horizontal'
 }

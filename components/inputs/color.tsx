@@ -9,11 +9,7 @@ import {
    ColorPickerHue,
    rgbToHex,
 } from '@/components/ui/color-picker'
-import {
-   Popover,
-   PopoverContent,
-   PopoverTrigger,
-} from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useEffect, useState } from 'react'
 import { ColorLike } from 'color'
 

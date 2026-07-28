@@ -6,17 +6,13 @@ export type AutoCompleteDependencyCallback = (
 ) => Record<string, unknown>
 
 interface CrudFormContextType {
-   getAutoCompleteDependency: (
-      field: string
-   ) => AutoCompleteDependencyCallback | undefined
+   getAutoCompleteDependency: (field: string) => AutoCompleteDependencyCallback | undefined
    getValues: () => Record<string, unknown>
    language: Language
    setLanguage: (language: Language) => void
 }
 
-const CrudFormContext = createContext<CrudFormContextType | undefined>(
-   undefined
-)
+const CrudFormContext = createContext<CrudFormContextType | undefined>(undefined)
 
 const useCrudForm = () => {
    const context = useContext(CrudFormContext)

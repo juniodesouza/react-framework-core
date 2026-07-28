@@ -8,18 +8,13 @@ import { format } from 'date-fns'
 export default function DataTableToolbarFilterItems() {
    const context = useContext(DataTableContext)
    if (context === null) {
-      throw new Error(
-         '`DataTableToolbarFilter` must be used within `DataTable`'
-      )
+      throw new Error('`DataTableToolbarFilter` must be used within `DataTable`')
    }
 
    const { fields, tableFilters, setTableFilters } = context
 
    const activeFilters = useMemo(() => {
-      const getSelectLabel = (
-         field: (typeof fields)[string],
-         value: unknown
-      ): string | null => {
+      const getSelectLabel = (field: (typeof fields)[string], value: unknown): string | null => {
          if (field.type !== 'select') {
             return null
          }
@@ -83,16 +78,12 @@ export default function DataTableToolbarFilterItems() {
             // currency
             else if (field.type === 'currency') {
                displayValue =
-                  (field.config.prefix ?? 'R$') +
-                  ' ' +
-                  formatCurrency(value as number, false)
+                  (field.config.prefix ?? 'R$') + ' ' + formatCurrency(value as number, false)
             }
 
             //date
             else if (field.type === 'date') {
-               displayValue = value
-                  ? format(value.toString().replace('Z', ''), 'dd/MM/yyyy')
-                  : ''
+               displayValue = value ? format(value.toString().replace('Z', ''), 'dd/MM/yyyy') : ''
             }
 
             // Autocomplete
@@ -132,8 +123,7 @@ export default function DataTableToolbarFilterItems() {
          <p className="text-xs">Filtros ativos:</p>
          {activeFilters.map((filter) => (
             <Badge key={filter.key} variant="outline">
-               {filter.label}:{' '}
-               <span className="ml-1 font-normal">{filter.value}</span>
+               {filter.label}: <span className="ml-1 font-normal">{filter.value}</span>
                <X
                   className="ml-2 h-4 w-4 cursor-pointer"
                   onClick={() => handleRemoveFilter(filter.key)}

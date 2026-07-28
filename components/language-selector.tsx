@@ -6,8 +6,7 @@ import { HTMLAttributes } from 'react'
 export const languages = ['pt', 'en', 'es'] as const
 export type Language = (typeof languages)[number]
 
-interface LanguageSelectorProps
-   extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+interface LanguageSelectorProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
    language: Language
    setLanguage: (language: Language) => void
 }

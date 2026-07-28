@@ -9,24 +9,13 @@ import { Button } from '@/components/ui/button'
 import { DataTableContext, useDataTable } from './data-table'
 import { useContext } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
-import {
-   ChevronLeft,
-   ChevronRight,
-   ChevronsLeft,
-   ChevronsRight,
-} from 'lucide-react'
-import {
-   Tooltip,
-   TooltipContent,
-   TooltipProvider,
-   TooltipTrigger,
-} from '@/components/ui/tooltip'
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 const DataTablePagination = () => {
    const context = useContext(DataTableContext)
 
-   if (context === null)
-      throw new Error('`DataTablePagination` must be used within `DataTable`')
+   if (context === null) throw new Error('`DataTablePagination` must be used within `DataTable`')
 
    const {
       isLoading,
@@ -55,9 +44,7 @@ const DataTablePagination = () => {
 
          <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-1">
-               <p className="text-xs text-muted-foreground">
-                  Registros por Página:
-               </p>
+               <p className="text-xs text-muted-foreground">Registros por Página:</p>
                <Select
                   value={pageSize.toString()}
                   disabled={isLoading}

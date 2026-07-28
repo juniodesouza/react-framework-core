@@ -16,10 +16,7 @@ import { z } from 'zod'
 import { formValidator } from '../../validators'
 import { zodResolver } from '@hookform/resolvers/zod'
 import React, { useEffect, useMemo, useState } from 'react'
-import {
-   CrudFormContext,
-   AutoCompleteDependencyCallback,
-} from './crud-form.context'
+import { CrudFormContext, AutoCompleteDependencyCallback } from './crud-form.context'
 import { useAuth } from '@/contexts/auth.context'
 import { Language, LanguageSelector } from '../language-selector'
 
@@ -76,9 +73,7 @@ const CrudForm = ({
    const contextValue = useMemo(
       () => ({
          getAutoCompleteDependency: (field: string) =>
-            autoCompleteDependencies
-               ? autoCompleteDependencies[field]
-               : undefined,
+            autoCompleteDependencies ? autoCompleteDependencies[field] : undefined,
          getValues: () => form.getValues(),
          language: language,
          setLanguage: setLanguage,
@@ -88,8 +83,7 @@ const CrudForm = ({
 
    const { hasPermission } = useAuth()
    const bollShowButtonSubmit =
-      showButtonSubmit &&
-      (hasPermission(route, 'create') || hasPermission(route, 'edit'))
+      showButtonSubmit && (hasPermission(route, 'create') || hasPermission(route, 'edit'))
 
    return (
       <Form {...form}>
@@ -97,10 +91,7 @@ const CrudForm = ({
             <form onSubmit={form.handleSubmit(onSubmit)}>
                {showLanguageSelector && (
                   <div className="flex justify-end">
-                     <LanguageSelector
-                        language={language}
-                        setLanguage={setLanguage}
-                     />
+                     <LanguageSelector language={language} setLanguage={setLanguage} />
                   </div>
                )}
                <div className="grid grid-cols-12 gap-4 gap-y-6">
@@ -129,9 +120,7 @@ const CrudForm = ({
                                              <span>
                                                 {fields[key].label}
                                                 <span className="text-xs text-destructive">
-                                                   {fields[key].config.require
-                                                      ? '*'
-                                                      : ''}
+                                                   {fields[key].config.require ? '*' : ''}
                                                 </span>
                                              </span>
                                              <CrudFieldCharCount
@@ -183,9 +172,7 @@ const CrudForm = ({
                                  form.handleSubmit(onSubmit)()
                               }}
                            >
-                              {isSending && (
-                                 <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                              )}
+                              {isSending && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
                               Salvar
                            </Button>
                         )}

@@ -6,10 +6,7 @@ import { FieldCheckbox, ReferencesTypes } from '../../types'
 
 interface InputCheckboxProps {
    field: FieldCheckbox
-   props: ControllerRenderProps<
-      { [x: string]: ReferencesTypes['checkbox'] | null },
-      string
-   >
+   props: ControllerRenderProps<{ [x: string]: ReferencesTypes['checkbox'] | null }, string>
    name: string
 }
 
@@ -19,9 +16,7 @@ const InputCheckbox = ({ field, props, name }: InputCheckboxProps) => {
    const current = value ?? []
 
    const handleCheckedChange = (itemValue: string, checked: boolean) => {
-      const next = checked
-         ? [...current, itemValue]
-         : current.filter((v) => v !== itemValue)
+      const next = checked ? [...current, itemValue] : current.filter((v) => v !== itemValue)
       onChange(next.length ? next : null)
    }
 
@@ -33,9 +28,7 @@ const InputCheckbox = ({ field, props, name }: InputCheckboxProps) => {
                <Checkbox
                   id={id}
                   checked={current.includes(item.value)}
-                  onCheckedChange={(checked) =>
-                     handleCheckedChange(item.value, checked === true)
-                  }
+                  onCheckedChange={(checked) => handleCheckedChange(item.value, checked === true)}
                   disabled={config.disabled}
                   data-testid={idx === 0 ? `form-input-${name}` : undefined}
                />
@@ -47,9 +40,7 @@ const InputCheckbox = ({ field, props, name }: InputCheckboxProps) => {
       })
 
    return (
-      <FormControl
-         className={config.listStyle === 'vertical' ? 'flex flex-col pt-2' : ''}
-      >
+      <FormControl className={config.listStyle === 'vertical' ? 'flex flex-col pt-2' : ''}>
          <div className="flex flex-wrap gap-4">{renderItems()}</div>
       </FormControl>
    )

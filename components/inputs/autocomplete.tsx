@@ -2,12 +2,7 @@ import { ControllerRenderProps } from 'react-hook-form'
 import { FieldAutocomplete, ReferencesTypes } from '../../types'
 import { cn } from '@/lib/utils'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import {
-   CommandGroup,
-   CommandItem,
-   CommandList,
-   CommandInputCustom,
-} from '@/components/ui/command'
+import { CommandGroup, CommandItem, CommandList, CommandInputCustom } from '@/components/ui/command'
 import { Command as CommandPrimitive } from 'cmdk'
 import { Check, Search, X } from 'lucide-react'
 import { FormControl } from '@/components/ui/form'
@@ -18,10 +13,7 @@ import { debounce } from 'lodash'
 
 interface InputAutoCompleteProps {
    field: FieldAutocomplete
-   props: ControllerRenderProps<
-      { [x: string]: ReferencesTypes['autocomplete'] | null },
-      string
-   >
+   props: ControllerRenderProps<{ [x: string]: ReferencesTypes['autocomplete'] | null }, string>
    route: string
    name: string
    path?: string
@@ -33,13 +25,7 @@ type Option = {
    [key: string]: unknown
 }
 
-const InputAutoComplete = ({
-   field,
-   props,
-   route,
-   name,
-   path,
-}: InputAutoCompleteProps) => {
+const InputAutoComplete = ({ field, props, route, name, path }: InputAutoCompleteProps) => {
    const config = field.config
    const { onChange, value } = props
 
@@ -75,12 +61,9 @@ const InputAutoComplete = ({
 
          setInputMessage('')
 
-         const response = await api.get<Option[]>(
-            `${route}/autocomplete/${path ?? props.name}`,
-            {
-               params,
-            }
-         )
+         const response = await api.get<Option[]>(`${route}/autocomplete/${path ?? props.name}`, {
+            params,
+         })
 
          setOptions(response.data)
          setLoading(false)
@@ -105,9 +88,7 @@ const InputAutoComplete = ({
 
       // This is not a default behaviour of the <input /> field
       if (event.key === 'Enter' && input.value !== '') {
-         const optionToSelect = options.find(
-            (option) => option.label === input.value
-         )
+         const optionToSelect = options.find((option) => option.label === input.value)
          if (optionToSelect) {
             onChange(optionToSelect)
          }
@@ -119,10 +100,7 @@ const InputAutoComplete = ({
    }
 
    const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
-      if (
-         listRef.current &&
-         listRef.current.contains(event.relatedTarget as Node)
-      ) {
+      if (listRef.current && listRef.current.contains(event.relatedTarget as Node)) {
          return
       }
 
@@ -183,11 +161,7 @@ const InputAutoComplete = ({
    }, [inputValue])
 
    return (
-      <CommandPrimitive
-         onKeyDown={handleKeyDown}
-         className="h-9"
-         shouldFilter={false}
-      >
+      <CommandPrimitive onKeyDown={handleKeyDown} className="h-9" shouldFilter={false}>
          <div className="relative">
             <Search
                onClick={handleIconSearch}
@@ -243,10 +217,7 @@ const InputAutoComplete = ({
                                     <span
                                        dangerouslySetInnerHTML={{
                                           __html: option.label.replace(
-                                             new RegExp(
-                                                `(${inputValue})`,
-                                                'gi'
-                                             ),
+                                             new RegExp(`(${inputValue})`, 'gi'),
                                              '<b>$1</b>'
                                           ),
                                        }}
@@ -257,13 +228,8 @@ const InputAutoComplete = ({
                                              key={extraField}
                                              className="text-xs text-muted-foreground"
                                              dangerouslySetInnerHTML={{
-                                                __html: String(
-                                                   option[extraField]
-                                                ).replace(
-                                                   new RegExp(
-                                                      `(${inputValue})`,
-                                                      'gi'
-                                                   ),
+                                                __html: String(option[extraField]).replace(
+                                                   new RegExp(`(${inputValue})`, 'gi'),
                                                    '<b>$1</b>'
                                                 ),
                                              }}

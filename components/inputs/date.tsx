@@ -1,9 +1,5 @@
 import { FormControl } from '@/components/ui/form'
-import {
-   Popover,
-   PopoverContent,
-   PopoverTrigger,
-} from '@/components/ui/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Calendar } from '@/components/ui/calendar'
 import { format, isValid, parse } from 'date-fns'
 import { ptBR } from 'date-fns/locale'

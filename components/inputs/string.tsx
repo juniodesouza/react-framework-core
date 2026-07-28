@@ -36,9 +36,7 @@ const InputString = ({ field, props, name }: InputStringProps) => {
 
    const isFieldMasked =
       config.inputType &&
-      ['cnpj', 'cpf', 'phone', 'cep', 'document', 'custom'].includes(
-         config.inputType
-      )
+      ['cnpj', 'cpf', 'phone', 'cep', 'document', 'custom'].includes(config.inputType)
 
    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const newValue = e.target.value
@@ -68,9 +66,7 @@ const InputString = ({ field, props, name }: InputStringProps) => {
 
          const maskedValue = mask(newValue, _mask)
 
-         return onChange(
-            maskedValue.trim() === '' ? null : maskedValue.toUpperCase()
-         )
+         return onChange(maskedValue.trim() === '' ? null : maskedValue.toUpperCase())
       }
 
       if (config.maxLength && newValue.length > config.maxLength) {
@@ -78,8 +74,7 @@ const InputString = ({ field, props, name }: InputStringProps) => {
       }
 
       if (config.inputType != 'multilanguage') {
-         const normalized =
-            config.inputType === 'email' ? newValue.toLowerCase() : newValue
+         const normalized = config.inputType === 'email' ? newValue.toLowerCase() : newValue
          return onChange(normalized.trim() === '' ? null : normalized)
       }
 

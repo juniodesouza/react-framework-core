@@ -19,9 +19,7 @@ interface CrudTabsProps {
 const CrudTabs = ({ tabs }: CrudTabsProps) => {
    const firstTab = Object.keys(tabs)[0]
 
-   const [mountedTabs, setMountedTabs] = useState<Set<string>>(
-      new Set([firstTab])
-   )
+   const [mountedTabs, setMountedTabs] = useState<Set<string>>(new Set([firstTab]))
    const [currentTab, setCurrentTab] = useState<string>(firstTab)
 
    const handleTabChange = (value: string) => {
@@ -61,9 +59,7 @@ const CrudTabs = ({ tabs }: CrudTabsProps) => {
             >
                <Card className="rounded-md">
                   <CardContent className="pt-6">
-                     {!tabs[key].disabled &&
-                        !tabs[key].hidden &&
-                        tabs[key].component}
+                     {!tabs[key].disabled && !tabs[key].hidden && tabs[key].component}
                   </CardContent>
                </Card>
             </TabsContent>

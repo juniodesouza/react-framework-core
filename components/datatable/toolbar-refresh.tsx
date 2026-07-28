@@ -7,17 +7,12 @@ const DataTableToolbarRefresh = () => {
    const context = useContext(DataTableContext)
 
    if (context === null)
-      throw new Error(
-         '`DataTableToolbarRefresh` must be used within `DataTable`'
-      )
+      throw new Error('`DataTableToolbarRefresh` must be used within `DataTable`')
 
    const { refresh } = useDataTable()
 
    return (
-      <div
-         className="ml-2 flex items-center gap-2"
-         data-testid="datatable-toolbar-refresh"
-      >
+      <div className="ml-2 flex items-center gap-2" data-testid="datatable-toolbar-refresh">
          <Button
             variant="ghost"
             className="h-8 border border-dashed text-xs"

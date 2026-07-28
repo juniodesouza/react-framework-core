@@ -42,9 +42,7 @@ export function addressToStorage(addr: AddressFormData): string {
    return JSON.stringify(addr)
 }
 
-export function addressFromStorage(
-   value: string | null
-): AddressFormData | null {
+export function addressFromStorage(value: string | null): AddressFormData | null {
    if (value == null || value.trim() === '') return null
 
    try {
@@ -259,11 +257,7 @@ export function AddressDialog({
                </div>
             </div>
             <DialogFooter>
-               <Button
-                  type="button"
-                  onClick={handleSave}
-                  disabled={!isValid || disabled}
-               >
+               <Button type="button" onClick={handleSave} disabled={!isValid || disabled}>
                   Salvar endereço
                </Button>
             </DialogFooter>

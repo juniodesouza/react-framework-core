@@ -18,10 +18,7 @@ import BaseVideo from 'quill/formats/video'
 class ImageWithStyle extends BaseImage {
    static override formats(domNode: Element): Record<string, string | null> {
       const formats = super.formats(domNode)
-      if (
-         domNode instanceof HTMLImageElement &&
-         domNode.hasAttribute('style')
-      ) {
+      if (domNode instanceof HTMLImageElement && domNode.hasAttribute('style')) {
          return { ...formats, style: domNode.getAttribute('style') }
       }
       return formats
@@ -43,10 +40,7 @@ class ImageWithStyle extends BaseImage {
 class VideoWithStyle extends BaseVideo {
    static override formats(domNode: Element): Record<string, string | null> {
       const formats = super.formats(domNode)
-      if (
-         domNode instanceof HTMLIFrameElement &&
-         domNode.hasAttribute('style')
-      ) {
+      if (domNode instanceof HTMLIFrameElement && domNode.hasAttribute('style')) {
          return { ...formats, style: domNode.getAttribute('style') }
       }
       return formats
@@ -76,12 +70,7 @@ interface InputTextEditorProps {
    route: string
 }
 
-const InputTextEditor = ({
-   field,
-   props,
-   name,
-   route,
-}: InputTextEditorProps) => {
+const InputTextEditor = ({ field, props, name, route }: InputTextEditorProps) => {
    const config = field.config
    const { onChange, onBlur, value } = props
    const { language } = useCrudForm()
@@ -136,9 +125,7 @@ const InputTextEditor = ({
       if (!quill) return
 
       const displayValue = getDisplayValue()
-      const normalizedEditorContent = normalizeEditorContent(
-         quill.root.innerHTML
-      )
+      const normalizedEditorContent = normalizeEditorContent(quill.root.innerHTML)
 
       if (displayValue !== normalizedEditorContent) {
          quill.clipboard.dangerouslyPasteHTML(displayValue || '')
@@ -150,11 +137,8 @@ const InputTextEditor = ({
       if (!quill) return
 
       const handleTextChange = () => {
-         const normalizedEditorContent = normalizeEditorContent(
-            quill.root.innerHTML
-         )
-         const newContent =
-            normalizedEditorContent === '' ? null : normalizedEditorContent
+         const normalizedEditorContent = normalizeEditorContent(quill.root.innerHTML)
+         const newContent = normalizedEditorContent === '' ? null : normalizedEditorContent
 
          if (config.inputType !== 'multilanguage') {
             return onChange(newContent)
@@ -238,10 +222,7 @@ const InputTextEditor = ({
    return (
       <FormControl>
          <div data-testid={`form-input-${name}`}>
-            <div
-               className="max-h-[500px] min-h-[100px] resize-y overflow-auto"
-               ref={quillRef}
-            />
+            <div className="max-h-[500px] min-h-[100px] resize-y overflow-auto" ref={quillRef} />
          </div>
       </FormControl>
    )
