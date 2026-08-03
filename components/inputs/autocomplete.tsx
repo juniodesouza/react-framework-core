@@ -20,7 +20,7 @@ interface InputAutoCompleteProps {
 }
 
 type Option = {
-   id: number
+   id: number | string
    label: string
    [key: string]: unknown
 }

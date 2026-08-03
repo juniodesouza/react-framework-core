@@ -24,7 +24,7 @@ export type ReferencesTypes = {
    string: string
    password: string
    autocomplete: {
-      id: number
+      id: number | string
       label: string
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       [key: string]: any
@@ -761,7 +761,7 @@ export type FieldTypeMap<T extends Field> = T extends FieldString
        ? string
        : T extends FieldAutocomplete
          ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-           { id: number; label: string; [key: string]: any }
+           { id: number | string; label: string; [key: string]: any }
          : T extends FieldSelect
            ? string
            : T extends FieldBoolean
