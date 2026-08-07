@@ -92,6 +92,7 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
         setShowButtonSubmit: (show: boolean) => void
         setShowButtonCancel: (show: boolean) => void
         setFormDivider: <K extends keyof T['fields']>(field: K, label: string) => void
+        disableForm: () => void
      }
    | undefined
 
@@ -297,6 +298,15 @@ const CrudEdit = <T extends ModelConfig>({
          newFields[field].config = { ...newFields[field].config, ...config }
          return newFields
       })
+   }
+
+   function disableForm() {
+      Object.keys(model.fields).forEach((key) => {
+         if (model.fields[key].config.edit) {
+            setFieldConfig(key as keyof T['fields'], { disabled: true })
+         }
+      })
+      setShowButtonSubmit(false)
    }
 
    function getFieldOptions<K extends keyof T['fields']>(field: K): SelectConfig['itens'] | null {
@@ -516,6 +526,7 @@ const CrudEdit = <T extends ModelConfig>({
       setShowButtonSubmit,
       setShowButtonCancel,
       setFormDivider,
+      disableForm,
    }
 
    const hasMultilanguageField = useMemo(
