@@ -23,24 +23,26 @@ Hook de customização do formulário de edição.
 - `setShowButtonSubmit(show)`
 - `setShowButtonCancel(show)`
 - `setFormDivider(field, label)`
+- `submit()`
+- `isSending`
 
 ## Como usar
 
 ```tsx
 const ClientEditController: CrudController = () => {
-  const { onCreateInit, onEditInit, setFieldConfig } = useCrudEdit(ClientModel)
+   const { onCreateInit, onEditInit, setFieldConfig } = useCrudEdit(ClientModel)
 
-  useEffect(() => {
-    onCreateInit(() => {
-      console.log('modo criação')
-    })
+   useEffect(() => {
+      onCreateInit(() => {
+         console.log('modo criação')
+      })
 
-    onEditInit(() => {
-      setFieldConfig('name', { disabled: true })
-    })
-  }, [onCreateInit, onEditInit, setFieldConfig])
+      onEditInit(() => {
+         setFieldConfig('name', { disabled: true })
+      })
+   }, [onCreateInit, onEditInit, setFieldConfig])
 
-  return null
+   return null
 }
 ```
 
@@ -102,3 +104,9 @@ const ClientEditController: CrudController = () => {
 
 `setFormDivider(field, label)`
 : Insere um divisor visual antes do campo.
+
+`submit()`
+: Dispara o submit do formulário (validação Zod + save), igual ao botão Salvar.
+
+`isSending`
+: Indica se o save está em andamento.

@@ -93,6 +93,8 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
         setShowButtonCancel: (show: boolean) => void
         setFormDivider: <K extends keyof T['fields']>(field: K, label: string) => void
         disableForm: () => void
+        submit: () => void
+        isSending: boolean
      }
    | undefined
 
@@ -441,6 +443,11 @@ const CrudEdit = <T extends ModelConfig>({
       }
    }
 
+   function submit() {
+      const formInstance = getFormInstance()
+      formInstance?.handleSubmit(onSubmit)()
+   }
+
    useEffect(() => {
       if (isFetchError) {
          handleApiError(fetchError)
@@ -527,6 +534,8 @@ const CrudEdit = <T extends ModelConfig>({
       setShowButtonCancel,
       setFormDivider,
       disableForm,
+      submit,
+      isSending,
    }
 
    const hasMultilanguageField = useMemo(
