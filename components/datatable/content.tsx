@@ -83,7 +83,11 @@ const formatDataTable = (
    }
 
    if (field.type == 'autocomplete') {
-      if (typeof value === 'object' && (value as { label: string })?.label !== null) {
+      if (
+         value !== null &&
+         typeof value === 'object' &&
+         (value as { label: string })?.label !== null
+      ) {
          return (value as { label: string }).label
       }
    }
