@@ -21,6 +21,7 @@ interface CrudListPageProps {
       order: 'asc' | 'desc'
    }
    pageSize?: number
+   createButtonLabel?: string
 }
 
 const CrudListPage = ({
@@ -29,6 +30,7 @@ const CrudListPage = ({
    beforeComponent,
    orderBy,
    pageSize,
+   createButtonLabel,
 }: CrudListPageProps) => {
    const navigate = useNavigate()
    const { hasPermission } = useAuth()
@@ -51,7 +53,7 @@ const CrudListPage = ({
          <Button className="px-4" asChild>
             <Link to={`/app/${model.route}/create`}>
                <PlusIcon />
-               Novo registro
+               {createButtonLabel || 'Novo registro'}
             </Link>
          </Button>
       </Can>

@@ -36,9 +36,18 @@ interface CrudListTabProps {
    }
    pageSize?: number
    where?: Record<keyof ModelConfig['fields'], unknown>
+   createButtonLabel?: string
 }
 
-const CrudListTab = ({ children, model, form, orderBy, pageSize, where }: CrudListTabProps) => {
+const CrudListTab = ({
+   children,
+   model,
+   form,
+   orderBy,
+   pageSize,
+   where,
+   createButtonLabel,
+}: CrudListTabProps) => {
    const [description, setDescription] = useState<string | ''>('')
    const [openForm, setOpenForm] = useState<boolean>(false)
    const [editId, setEditId] = useState<string>('')
@@ -89,7 +98,7 @@ const CrudListTab = ({ children, model, form, orderBy, pageSize, where }: CrudLi
       <Can route={route} permission="create">
          <Button onClick={handleNewRegister} className="px-4">
             <PlusIcon />
-            Novo registro
+            {createButtonLabel || 'Novo registro'}
          </Button>
       </Can>
    )
