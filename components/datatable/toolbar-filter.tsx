@@ -41,7 +41,7 @@ const DataTableToolbarFilter = () => {
          field.config.show = field.config.filter
          field.config.require = false
          field.config.disabled = false
-         field.config.size = 12
+         field.config.size = field.config.filterSize || 12
          field.config.description = undefined
 
          if (field.type == 'string') {

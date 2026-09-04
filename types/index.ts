@@ -61,6 +61,13 @@ export interface FieldConfig {
    filter?: boolean
 
    /**
+    * Defines the field size in the filter.
+    * @see FieldSizes
+    * @example 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+    */
+   filterSize?: FieldSizes
+
+   /**
     * Defines the field size in the form.
     */
    show?: boolean
