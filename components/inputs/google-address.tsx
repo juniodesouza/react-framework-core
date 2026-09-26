@@ -7,7 +7,57 @@ import { Command as CommandPrimitive } from 'cmdk'
 import { Search, X } from 'lucide-react'
 import { FormControl } from '@/components/ui/form'
 import { debounce } from 'lodash'
+import { mask } from 'remask'
 import { loadPlacesLibrary } from '../../services/google-maps.service'
+import {
+   AddressFormData,
+   addressToStorage,
+   formatAddressToDisplay,
+   formatStoredAddress,
+} from '../address-dialog'
+
+const CEP_MASK = '99999-999'
+
+function componentText(
+   components: google.maps.places.AddressComponent[] | undefined,
+   type: string,
+   form: 'long' | 'short' = 'long'
+): string {
+   const match = components?.find((item) => item.types.includes(type))
+   if (!match) return ''
+
+   const text = form === 'short' ? match.shortText : match.longText
+   return text ?? ''
+}
+
+function placeToAddress(
+   components: google.maps.places.AddressComponent[] | undefined
+): AddressFormData {
+   const cepDigits = componentText(components, 'postal_code').replace(/\D/g, '')
+   const complement = componentText(components, 'subpremise')
+   const neighborhood =
+      componentText(components, 'sublocality_level_1') ||
+      componentText(components, 'sublocality') ||
+      componentText(components, 'neighborhood')
+   const city =
+      componentText(components, 'administrative_area_level_2') ||
+      componentText(components, 'locality')
+
+   const address: AddressFormData = {
+      cep: cepDigits ? mask(cepDigits, CEP_MASK) : '',
+      street: componentText(components, 'route'),
+      number: componentText(components, 'street_number'),
+      neighborhood,
+      city,
+      state: componentText(components, 'administrative_area_level_1', 'short'),
+   }
+
+   if (complement) {
+      address.complement = complement
+   }
+
+   return address
+}
 
 interface InputGoogleAddressProps {
    field: FieldString
@@ -30,12 +80,12 @@ const InputGoogleAddress = ({ field, props, name }: InputGoogleAddressProps) => 
    const inputRef = useRef<HTMLInputElement>(null)
    const listRef = useRef<HTMLDivElement>(null)
    const sessionTokenRef = useRef<google.maps.places.AutocompleteSessionToken>()
-   const committedRef = useRef(value ?? '')
+   const committedRef = useRef(formatStoredAddress(value))
 
    const [predictions, setPredictions] = useState<google.maps.places.PlacePrediction[]>([])
    const [isOpen, setOpen] = useState(false)
    const [isLoading, setLoading] = useState(false)
-   const [inputValue, setInputValue] = useState(value ?? '')
+   const [inputValue, setInputValue] = useState(() => formatStoredAddress(value))
 
    const fetchPredictions = async (input: string) => {
       if (input.trim() === '') {
@@ -110,13 +160,14 @@ const InputGoogleAddress = ({ field, props, name }: InputGoogleAddressProps) => 
 
       try {
          const place = prediction.toPlace()
-         await place.fetchFields({ fields: ['formattedAddress'] })
-         const formatted = place.formattedAddress ?? prediction.text.toString()
+         await place.fetchFields({ fields: ['addressComponents'] })
+         const address = placeToAddress(place.addressComponents)
+         const display = formatAddressToDisplay(address)
 
          sessionTokenRef.current = undefined
-         committedRef.current = formatted
-         setInputValue(formatted)
-         onChange(formatted)
+         committedRef.current = display
+         setInputValue(display)
+         onChange(addressToStorage(address))
       } catch {
          setInputValue(committedRef.current)
       }
@@ -153,8 +204,9 @@ const InputGoogleAddress = ({ field, props, name }: InputGoogleAddressProps) => 
    }
 
    useEffect(() => {
-      committedRef.current = value ?? ''
-      setInputValue(value ?? '')
+      const display = formatStoredAddress(value)
+      committedRef.current = display
+      setInputValue(display)
    }, [value])
 
    useEffect(() => {

@@ -21,6 +21,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { MoreVertical } from 'lucide-react'
 import { format } from 'date-fns'
 import { formatCurrency } from '@/lib/utils'
+import { formatStoredAddress } from '../address-dialog'
 
 const formatDataTable = (
    field: Field,
@@ -90,6 +91,14 @@ const formatDataTable = (
       ) {
          return (value as { label: string }).label
       }
+   }
+
+   if (
+      field.type == 'string' &&
+      'inputType' in field.config &&
+      (field.config.inputType === 'googleAddress' || field.config.inputType === 'address')
+   ) {
+      return formatStoredAddress(typeof value === 'string' ? value : null)
    }
 
    if ('inputType' in field.config && field.config.inputType === 'multilanguage') {

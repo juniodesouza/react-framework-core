@@ -35,7 +35,7 @@ export interface AddressFormData {
 
 export function formatAddressToDisplay(addr: AddressFormData): string {
    const complementPart = addr.complement ? `, ${addr.complement}` : ''
-   return `${addr.cep} - ${addr.street}, ${addr.number}${complementPart} - ${addr.neighborhood} - ${addr.city} - ${addr.state}`
+   return `${addr.street}, ${addr.number}${complementPart} - ${addr.neighborhood}, ${addr.city} - ${addr.state}, ${addr.cep}`
 }
 
 export function addressToStorage(addr: AddressFormData): string {
@@ -60,6 +60,13 @@ export function addressFromStorage(value: string | null): AddressFormData | null
    } catch {
       return null
    }
+}
+
+export function formatStoredAddress(value: string | null): string {
+   if (value == null || value.trim() === '') return ''
+
+   const parsed = addressFromStorage(value)
+   return parsed ? formatAddressToDisplay(parsed) : value
 }
 
 interface AddressDialogProps {
