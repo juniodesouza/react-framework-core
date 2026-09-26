@@ -144,6 +144,7 @@ interface StringConfigBase extends FieldConfig {
     * - `multilanguage` → Validates whether the entered value is a valid multilanguage.
     * - `color` → Validates whether the entered value is a valid color.
     * - `url` → Validates whether the entered value is a valid URL or domain.
+    * - `googleAddress` → Address chosen from Google Places suggestions.
     */
    inputType?:
       | 'cnpj'
@@ -155,6 +156,7 @@ interface StringConfigBase extends FieldConfig {
       | 'multilanguage'
       | 'url'
       | 'address'
+      | 'googleAddress'
 
    /**
     * Suffix text for the input.

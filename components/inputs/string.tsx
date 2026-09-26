@@ -11,6 +11,7 @@ import {
    addressToStorage,
    formatAddressToDisplay,
 } from '../address-dialog'
+import { InputGoogleAddress } from './google-address'
 
 interface InputStringProps {
    field: FieldString
@@ -117,6 +118,10 @@ const InputString = ({ field, props, name }: InputStringProps) => {
    }
 
    const [addressDialogOpen, setAddressDialogOpen] = useState(false)
+
+   if (config.inputType === 'googleAddress') {
+      return <InputGoogleAddress field={field} props={props} name={name} />
+   }
 
    if (config.inputType === 'address') {
       return (
