@@ -33,9 +33,18 @@ export interface AddressFormData {
    state: string
 }
 
+function filled(...parts: Array<string | undefined>): string[] {
+   return parts.map((part) => part?.trim()).filter((part): part is string => Boolean(part))
+}
+
 export function formatAddressToDisplay(addr: AddressFormData): string {
-   const complementPart = addr.complement ? `, ${addr.complement}` : ''
-   return `${addr.street}, ${addr.number}${complementPart} - ${addr.neighborhood}, ${addr.city} - ${addr.state}, ${addr.cep}`
+   const streetLine = filled(addr.street, addr.number, addr.complement).join(', ')
+   const cityState = filled(addr.city, addr.state).join(' - ')
+   const place = filled(addr.neighborhood, cityState).join(', ')
+   const line = filled(streetLine, place).join(' - ')
+   const cep = addr.cep?.trim()
+
+   return filled(line, cep).join(', ')
 }
 
 export function addressToStorage(addr: AddressFormData): string {
