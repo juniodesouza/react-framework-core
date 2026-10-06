@@ -10,3 +10,11 @@ setOptions({
 export function loadPlacesLibrary(): Promise<google.maps.PlacesLibrary> {
    return importLibrary('places')
 }
+
+export function loadMapsLibrary(): Promise<google.maps.MapsLibrary> {
+   return importLibrary('maps')
+}
+
+export function loadMarkerLibrary(): Promise<google.maps.MarkerLibrary> {
+   return importLibrary('marker')
+}
