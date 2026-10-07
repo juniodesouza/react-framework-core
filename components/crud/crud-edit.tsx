@@ -91,6 +91,7 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
         ) => void
         setShowButtonSubmit: (show: boolean) => void
         setShowButtonCancel: (show: boolean) => void
+        setMainTabLabel: (label: string) => void
         setFormDivider: <K extends keyof T['fields']>(field: K, label: string) => void
         disableForm: () => void
         submit: () => void
@@ -177,6 +178,7 @@ const CrudEdit = <T extends ModelConfig>({
    const [formDividers, setFormDividers] = useState<Record<string, string>>({})
    const [showButtonSubmit, setShowButtonSubmit] = useState<boolean>(true)
    const [showButtonCancel, setShowButtonCancel] = useState<boolean>(true)
+   const [mainTabLabel, setMainTabLabel] = useState<string>('Informações')
 
    const {
       data,
@@ -532,6 +534,7 @@ const CrudEdit = <T extends ModelConfig>({
       setTabConfig,
       setShowButtonSubmit,
       setShowButtonCancel,
+      setMainTabLabel,
       setFormDivider,
       disableForm,
       submit,
@@ -575,7 +578,7 @@ const CrudEdit = <T extends ModelConfig>({
             <CrudTabs
                tabs={{
                   mainTab: {
-                     label: 'Informações',
+                     label: mainTabLabel,
                      component: crudForm,
                   },
                   ...tabsState,
