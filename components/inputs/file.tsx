@@ -10,6 +10,8 @@ import Environment from '@/config/env'
 import { useToast } from '@/hooks/use-toast'
 import { ImageCropDialog } from '../image-crop-dialog'
 import { useState } from 'react'
+import { PhotoProvider, PhotoView } from 'react-photo-view'
+import 'react-photo-view/dist/react-photo-view.css'
 import { useCrudForm } from '../crud/crud-form.context'
 
 interface InputFileProps {
@@ -156,6 +158,11 @@ const InputFile = ({ field, props, route, name, container }: InputFileProps) => 
       plainValue?.includes('.tiff') ||
       plainValue?.includes('.avif')
 
+   const previewSrc =
+      isPreviewImage && plainValue
+         ? `${Environment.VITE_STORAGE_URL}/${container ?? route}/${plainValue}`
+         : null
+
    return (
       <>
          <ImageCropDialog
@@ -167,13 +174,18 @@ const InputFile = ({ field, props, route, name, container }: InputFileProps) => 
             {...config.crop}
          />
          <div {...getRootProps()}>
-            {isPreviewImage && plainValue && (
-               <div className="flex h-40 w-full items-center justify-center rounded-t-md border-l border-r border-t border-gray-200 p-1">
-                  <img
-                     className="max-h-full max-w-full rounded-sm"
-                     src={`${Environment.VITE_STORAGE_URL}/${container ?? route}/${plainValue}`}
-                  />
-               </div>
+            {previewSrc && (
+               <PhotoProvider>
+                  <div className="flex h-40 w-full items-center justify-center rounded-t-md border-l border-r border-t border-gray-200 p-1">
+                     <PhotoView src={previewSrc}>
+                        <img
+                           className="max-h-full max-w-full cursor-zoom-in rounded-sm"
+                           src={previewSrc}
+                           alt=""
+                        />
+                     </PhotoView>
+                  </div>
+               </PhotoProvider>
             )}
             <div
                className={cn(
