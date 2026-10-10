@@ -17,18 +17,18 @@ Geralmente é usado dentro de um componente filho renderizado por `CrudListPage`
 
 ```tsx
 const ClientListController: CrudController = () => {
-  const { setDescription, setPageAction } = useCrudLayout()
+   const { setDescription, setPageAction } = useCrudLayout()
 
-  useEffect(() => {
-    setDescription('Lista de clientes cadastrados.')
-    setPageAction('export', {
-      icon: <Download />,
-      label: 'Exportar',
-      onClick: () => console.log('export'),
-    })
-  }, [setDescription, setPageAction])
+   useEffect(() => {
+      setDescription('Lista de clientes cadastrados.')
+      setPageAction('export', {
+         icon: <Download />,
+         label: 'Exportar',
+         onClick: () => console.log('export'),
+      })
+   }, [setDescription, setPageAction])
 
-  return null
+   return null
 }
 ```
 

@@ -159,7 +159,7 @@ const CrudForm = ({
                               className="w-40"
                               onClick={onCancel}
                            >
-                              Cancelar
+                              Voltar
                            </Button>
                         )}
                         {bollShowButtonSubmit && (

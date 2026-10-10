@@ -1,10 +1,12 @@
 import { createContext, useContext, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { CrudHeader } from './crud-header'
 
 type PageAction = {
-   icon: JSX.Element
+   icon?: JSX.Element
    label: string
+   className?: string
    onClick: () => void
 }
 
@@ -57,12 +59,12 @@ const CrudLayout = ({ children, title, actions }: CrudLayoutProps) => {
       if (actionKeys.length === 0 && !actions) return undefined
 
       return (
-         <div className="flex items-center gap-2">
+         <div className="flex items-center gap-2.5">
             {actionKeys.map((key) => {
                const action = pageActions[key]
                return (
                   <Button
-                     className="h-8 text-xs"
+                     className={cn('h-9', action.className)}
                      key={key}
                      variant="outline"
                      onClick={action.onClick}
