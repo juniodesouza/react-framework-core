@@ -36,6 +36,9 @@ interface CrudFormProps {
    showButtonSubmit?: boolean
    validateForm?: boolean
    formDividers?: Record<string, string>
+   afterFieldComponents?: {
+      [key: string]: React.ReactNode
+   }
    children?: React.ReactNode
 }
 
@@ -53,6 +56,7 @@ const CrudForm = ({
    showButtonSubmit = true,
    validateForm = true,
    formDividers,
+   afterFieldComponents,
    children,
 }: CrudFormProps) => {
    const formSchema = z.object(formValidator(fields))
@@ -110,7 +114,7 @@ const CrudForm = ({
                                  render={({ field }) => {
                                     return (
                                        <FormItem
-                                          className={`col-span-12 space-y-0 sm:col-span-${fields[key]?.config.size || '4'}`}
+                                          className={`relative col-span-12 space-y-0 sm:col-span-${fields[key]?.config.size || '4'}`}
                                           data-testid={`form-field-${key}`}
                                        >
                                           <FormLabel
@@ -141,6 +145,7 @@ const CrudForm = ({
                                              </FormDescription>
                                           )}
                                           <FormMessage />
+                                          {afterFieldComponents?.[key] && afterFieldComponents[key]}
                                        </FormItem>
                                     )
                                  }}

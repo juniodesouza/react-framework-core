@@ -23,6 +23,7 @@ Hook de customização do formulário de edição.
 - `setShowButtonSubmit(show)`
 - `setShowButtonCancel(show)`
 - `setFormDivider(field, label)`
+- `setAfterFieldComponent(field, component)`
 - `submit()`
 - `isSending`
 
@@ -104,6 +105,9 @@ const ClientEditController: CrudController = () => {
 
 `setFormDivider(field, label)`
 : Insere um divisor visual antes do campo.
+
+`setAfterFieldComponent(field, component)`
+: Renderiza um componente logo após o campo no grid (12 colunas; quem chama define o `col-span-*`). Passe `null` para remover.
 
 `submit()`
 : Dispara o submit do formulário (validação Zod + save), igual ao botão Salvar.

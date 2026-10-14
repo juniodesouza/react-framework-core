@@ -6,6 +6,7 @@ import {
    createContext,
    useRef,
    ReactElement,
+   ReactNode,
    useMemo,
 } from 'react'
 import {
@@ -93,6 +94,10 @@ type CrudEditContextType<T extends ModelConfig = ModelConfig> =
         setShowButtonCancel: (show: boolean) => void
         setMainTabLabel: (label: string) => void
         setFormDivider: <K extends keyof T['fields']>(field: K, label: string) => void
+        setAfterFieldComponent: <K extends keyof T['fields']>(
+           field: K,
+           component: ReactNode
+        ) => void
         disableForm: () => void
         submit: () => void
         isSending: boolean
@@ -176,6 +181,7 @@ const CrudEdit = <T extends ModelConfig>({
 
    const [fields, setFields] = useState<Fields>(formFields)
    const [formDividers, setFormDividers] = useState<Record<string, string>>({})
+   const [afterFieldComponents, setAfterFieldComponents] = useState<Record<string, ReactNode>>({})
    const [showButtonSubmit, setShowButtonSubmit] = useState<boolean>(true)
    const [showButtonCancel, setShowButtonCancel] = useState<boolean>(true)
    const [mainTabLabel, setMainTabLabel] = useState<string>('Informações')
@@ -287,6 +293,14 @@ const CrudEdit = <T extends ModelConfig>({
       }
 
       setFormDividers((prev) => ({ ...prev, [field as string]: label }))
+   }
+
+   function setAfterFieldComponent<K extends keyof T['fields']>(field: K, component: ReactNode) {
+      if (!(field in fields)) {
+         throw new Error(`setAfterFieldComponent: Field ${field as string} not found in model`)
+      }
+
+      setAfterFieldComponents((prev) => ({ ...prev, [field as string]: component }))
    }
 
    function setFieldConfig<K extends keyof T['fields'], C extends FieldConfig = FieldConfig>(
@@ -536,6 +550,7 @@ const CrudEdit = <T extends ModelConfig>({
       setShowButtonCancel,
       setMainTabLabel,
       setFormDivider,
+      setAfterFieldComponent,
       disableForm,
       submit,
       isSending,
@@ -565,6 +580,7 @@ const CrudEdit = <T extends ModelConfig>({
          showLanguageSelector={hasMultilanguageField}
          showButtonSubmit={showButtonSubmit}
          formDividers={formDividers}
+         afterFieldComponents={afterFieldComponents}
       >
          {children}
       </CrudForm>
