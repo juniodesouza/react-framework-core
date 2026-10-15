@@ -163,19 +163,21 @@ const InputAutoComplete = ({ field, props, route, name, path }: InputAutoComplet
    return (
       <CommandPrimitive onKeyDown={handleKeyDown} className="h-9" shouldFilter={false}>
          <div className="relative">
-            <Search
-               onClick={handleIconSearch}
-               className="absolute left-2.5 top-2.5 h-4 w-4 cursor-pointer text-muted-foreground"
-            />
+            {!config.disabled && (
+               <Search
+                  onClick={handleIconSearch}
+                  className="absolute left-2.5 top-2.5 h-4 w-4 cursor-pointer text-muted-foreground"
+               />
+            )}
             <FormControl>
                <CommandInputCustom
-                  className="pl-8 pr-8"
+                  className={cn(!config.disabled && 'pl-8', 'pr-8')}
                   ref={inputRef}
                   value={inputValue}
                   onValueChange={handleValueChange}
                   onBlur={handleBlur}
                   onFocus={handleFocus}
-                  placeholder={config.placeholder ?? 'Pesquisar...'}
+                  placeholder={config.disabled ? undefined : (config.placeholder ?? 'Pesquisar...')}
                   disabled={config.disabled}
                   data-testid={`form-input-${name}`}
                />

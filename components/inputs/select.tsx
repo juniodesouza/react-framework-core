@@ -57,7 +57,9 @@ const InputSelect = ({ field, props, name }: InputSelectProps) => {
       <Select onValueChange={handleChange} value={value ?? ''} disabled={config.disabled}>
          <FormControl>
             <SelectTrigger data-testid={`form-input-${name}`}>
-               <SelectValue placeholder={config.placeholder ?? 'Selecione'} />
+               <SelectValue
+                  placeholder={config.disabled ? undefined : (config.placeholder ?? 'Selecione')}
+               />
             </SelectTrigger>
          </FormControl>
          <SelectContent>{renderItems()}</SelectContent>
