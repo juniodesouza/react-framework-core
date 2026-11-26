@@ -11,6 +11,9 @@ import {
 import { ControllerRenderProps } from 'react-hook-form'
 import { FieldSelect, ReferencesTypes } from '../../types'
 
+// Radix Select não aceita value vazio em SelectItem
+const NONE_VALUE = '__none__'
+
 interface InputSelectProps {
    field: FieldSelect
    props: ControllerRenderProps<{ [x: string]: ReferencesTypes['select'] | null }, string>
@@ -22,7 +25,7 @@ const InputSelect = ({ field, props, name }: InputSelectProps) => {
    const { onChange, value } = props
 
    const handleChange = (value: string) => {
-      onChange(value === '' ? null : value)
+      onChange(value === '' || value === NONE_VALUE ? null : value)
    }
 
    const renderItems = () => {
@@ -62,7 +65,10 @@ const InputSelect = ({ field, props, name }: InputSelectProps) => {
                />
             </SelectTrigger>
          </FormControl>
-         <SelectContent>{renderItems()}</SelectContent>
+         <SelectContent>
+            {!config.require && <SelectItem value={NONE_VALUE}>--- Nenhum ---</SelectItem>}
+            {renderItems()}
+         </SelectContent>
       </Select>
    )
 }

@@ -37,3 +37,5 @@ status: {
 ## Observação
 
 O valor armazenado é a `string` do item selecionado.
+
+Quando `require` é `false`, o select inclui a opção "Nenhum", que armazena `null`.
