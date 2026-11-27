@@ -186,7 +186,11 @@ const DataTable = forwardRef(
          const where: Record<string, unknown> = filters.where ? structuredClone(filters.where) : {}
 
          Object.keys(tableFilters).forEach((key) => {
-            if (tableFilters[key]) {
+            if (
+               tableFilters[key] !== null &&
+               tableFilters[key] !== undefined &&
+               tableFilters[key] !== ''
+            ) {
                if (fields[key].type == 'autocomplete') {
                   where[key] = (tableFilters[key] as { id: number }).id
                } else if (fields[key].type == 'string') {

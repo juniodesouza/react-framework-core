@@ -61,8 +61,24 @@ const DataTableToolbarFilter = () => {
          }
 
          defaultValues[key] = null
-         if (tableFilters[key]) {
+         if (tableFilters[key] != null) {
             defaultValues[key] = tableFilters[key]
+         }
+         if (field.type === 'boolean') {
+            clonedFields[key] = {
+               ...field,
+               type: 'select',
+               config: {
+                  ...field.config,
+                  require: false,
+                  itens: [
+                     { value: 'all', label: 'Todos' },
+                     { value: 'true', label: field.config.labelTrue ?? 'Sim' },
+                     { value: 'false', label: field.config.labelFalse ?? 'Não' },
+                  ],
+               },
+            }
+            defaultValues[key] = tableFilters[key] == null ? 'all' : String(tableFilters[key])
          }
       })
 
@@ -90,6 +106,14 @@ const DataTableToolbarFilter = () => {
 
    const onSubmit = () => {
       const filters = formInstanceRef.current?.getValues()
+      if (filters) {
+         Object.entries(fields).forEach(([key, field]) => {
+            if (field.type === 'boolean') {
+               filters[key] =
+                  filters[key] === 'true' ? true : filters[key] === 'false' ? false : null
+            }
+         })
+      }
       setTableFilters(filters || {})
       setOpenFilter(false)
    }
