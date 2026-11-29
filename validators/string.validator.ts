@@ -58,12 +58,12 @@ export const stringValidator = (config: StringConfig) => {
          }
 
          if (config.inputType == 'document') {
-            if (
-               !/^[A-Za-z0-9]{2}\.[A-Za-z0-9]{3}\.[A-Za-z0-9]{3}\/[A-Za-z0-9]{4}-\d{2}$/.test(
-                  val
-               ) &&
-               !/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(val)
-            ) {
+            const isCpf = /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(val) && isValidCpf(val)
+            const isCnpj =
+               /^[A-Za-z0-9]{2}\.[A-Za-z0-9]{3}\.[A-Za-z0-9]{3}\/[A-Za-z0-9]{4}-\d{2}$/.test(val) &&
+               isValidCnpj(val)
+
+            if (!isCpf && !isCnpj) {
                ctx.addIssue({
                   code: z.ZodIssueCode.custom,
                   message: 'Documento inválido',
