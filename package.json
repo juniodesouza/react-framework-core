@@ -1,15 +1,5 @@
 {
    "name": "react-framework-core",
    "version": "1.0.0",
-   "private": false,
-   "type": "module",
-   "main": "index.ts",
-   "types": "index.ts",
-   "exports": {
-      ".": "./index.ts",
-      "./*": "./*"
-   },
-   "files": [
-      "**/*"
-   ]
+   "private": true
 }
