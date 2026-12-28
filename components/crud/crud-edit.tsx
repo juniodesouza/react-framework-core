@@ -25,6 +25,7 @@ import { useToast } from '@/hooks/use-toast'
 import { CrudController } from '../..'
 import { useFetchById } from '../../hooks/use-fetch-by-id'
 import { useUpsert } from '../../hooks/use-upsert'
+import { useAuth } from '@/contexts/auth.context'
 
 type FormType = 'create' | 'edit'
 
@@ -129,6 +130,7 @@ const CrudEdit = <T extends ModelConfig>({
    onComplete,
 }: CrudEditProps<T>) => {
    const { toast } = useToast()
+   const { hasPermission } = useAuth()
 
    const getInitialTabsState = (): Tabs | undefined => {
       if (!tabs) return undefined
@@ -490,6 +492,14 @@ const CrudEdit = <T extends ModelConfig>({
       parseData(data)
 
       onEditInitRef.current?.()
+
+      const canEdit = hasPermission(model.route, 'edit')
+
+      if (!canEdit) {
+         setTimeout(() => {
+            disableForm()
+         }, 50)
+      }
    }, [data])
 
    useEffect(() => {

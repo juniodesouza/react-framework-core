@@ -16,7 +16,7 @@ import DataTable, {
    Filters,
    OnRefreshTable,
 } from '../datatable/data-table'
-import { LoaderCircleIcon, Pencil, Trash2 } from 'lucide-react'
+import { Eye, LoaderCircleIcon, Pencil, Trash2 } from 'lucide-react'
 import {
    AlertDialog,
    AlertDialogCancel,
@@ -252,18 +252,15 @@ const CrudList = <T extends ModelConfig>({
          })
       }
 
-      // if (
-      //    hasPermission(model.route, 'view') &&
-      //    !hasPermission(model.route, 'edit')
-      // ) {
-      //    setTableRowAction('view', {
-      //       icon: <Eye />,
-      //       label: 'Visualizar',
-      //       onClick: (id: string) => {
-      //          onEdit(id)
-      //       },
-      //    })
-      // }
+      if (hasPermission(model.route, 'view') && !hasPermission(model.route, 'edit')) {
+         setTableRowAction('view', {
+            icon: <Eye />,
+            label: 'Visualizar',
+            onClick: (id: string) => {
+               onEdit(id)
+            },
+         })
+      }
    }, [])
 
    const contextValue: CrudListContextType = {
